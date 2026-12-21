@@ -11,6 +11,8 @@ create table if not exists public.shop_price_history (
 
 create index if not exists shop_price_history_shop_product_idx
 on public.shop_price_history(shop_id, product_name, unit, recorded_at);
+create index if not exists shop_price_history_shop_product_id_idx
+on public.shop_price_history(shop_product_id);
 
 alter table public.shop_price_history enable row level security;
 revoke all on public.shop_price_history from public, anon, authenticated;
@@ -38,7 +40,7 @@ begin
   return new;
 end;
 $$;
-revoke all on function public.record_shop_price_history() from public;
+revoke all on function public.record_shop_price_history() from public, anon, authenticated;
 
 drop trigger if exists shop_products_record_price_history on public.shop_products;
 create trigger shop_products_record_price_history
@@ -54,7 +56,7 @@ where not exists (
 );
 
 create or replace view public.public_price_history
-with (security_invoker = false)
+with (security_invoker = true)
 as
 select
   h.id,
@@ -70,7 +72,7 @@ from public.shop_price_history h
 join public.shops s on s.id = h.shop_id
 where s.status = 'approved';
 
-revoke all on public.public_price_history from public;
+revoke all on public.public_price_history from public, anon, authenticated;
 grant select on public.public_price_history to anon, authenticated;
 
 notify pgrst, 'reload schema';
