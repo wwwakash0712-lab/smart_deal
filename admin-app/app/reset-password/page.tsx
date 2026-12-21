@@ -34,3 +34,4 @@ export default function ResetPasswordPage() {
     <p style={{marginTop:16}}><Link href="/login">Back to admin login</Link></p>
   </section></main>;
 }
+
