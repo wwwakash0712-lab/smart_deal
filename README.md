@@ -60,7 +60,7 @@ The app expects the existing core `shops` table and the Supabase Auth service. R
 8. `supabase/shop_owner_notifications.sql` — admin-to-owner correction notifications.
 9. `supabase/price_history.sql` — price history table, trigger and public history view.
 
-Run the scripts in the listed order because the owner-price and review policies use the approved-shop helper created by the first public-directory scripts. Public views expose only explicitly selected fields and use the view owner's access to keep authenticated customer browsing separate from private shop-registration columns. Do not paste SQL into the app or expose database credentials.
+Run the scripts in the listed order because the owner-price and review policies use the approved-shop helper created by the initial access-control and public-directory scripts. Public views expose only explicitly selected fields and use the view owner's access to keep authenticated customer browsing separate from private shop-registration columns. Do not paste SQL into the app or expose database credentials.
 
 ### Create the first admin
 
