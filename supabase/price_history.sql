@@ -37,7 +37,7 @@ begin
   end if;
   return new;
 end;
-$;
+$$;
 revoke all on function public.record_shop_price_history() from public;
 
 drop trigger if exists shop_products_record_price_history on public.shop_products;
