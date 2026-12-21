@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { supabase } from "@/lib/supabase";
 import CustomerNav from "../components/CustomerNav";
+import { useLanguage } from "../components/LanguageProvider";
 
 type Shop = {
   id: string;
@@ -15,12 +16,12 @@ type Shop = {
 };
 type Price = { shop_id: string; product_name: string; category: string };
 
-export default function ShopsPage() {
+export default function ShopsPage() {\n  const { t } = useLanguage();
   const [shops, setShops] = useState<Shop[]>([]);
   const [prices, setPrices] = useState<Price[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
-  const [area, setArea] = useState("All areas");
+  const [area, setArea] = useState(t("All areas"));
   const [sort, setSort] = useState("name");
 
   useEffect(() => {
