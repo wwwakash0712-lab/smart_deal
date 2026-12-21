@@ -23,6 +23,7 @@ export default function CustomerNav() {
           <Link key={link.href} href={link.href} className={pathname === link.href || (link.href === "/account" && pathname.startsWith("/account")) ? "active" : ""}>{t(link.label)}</Link>
         ))}
       </nav>
+      <button type="button" className="outline-button language-toggle" onClick={toggle} aria-label="Change language">{language === "en" ? "தமிழ்" : "English"}</button>
     </header>
   );
 }
