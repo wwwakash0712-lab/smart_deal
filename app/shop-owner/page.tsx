@@ -39,7 +39,7 @@ export default function ShopOwnerDashboard() {
     const { data: assignment, error: assignmentError } = await supabase
       .from("shop_owner_users").select("shop_id").eq("user_id", user.id).maybeSingle();
     if (assignmentError || !assignment) {
-      setError("This login is not linked to a shop yet. Please contact Smart Deal admin.");
+      setError(t("This login is not linked to a shop yet. Please contact Smart Deal admin."));
       setLoading(false);
       return;
     }
@@ -47,7 +47,7 @@ export default function ShopOwnerDashboard() {
     const { data: shopData, error: shopError } = await supabase
       .from("shops").select("id, shop_name, area").eq("id", assignment.shop_id).maybeSingle();
     if (shopError || !shopData) {
-      setError("Your approved shop could not be loaded. Please contact admin.");
+      setError(t("Your approved shop could not be loaded. Please contact admin."));
       setLoading(false);
       return;
     }
@@ -56,7 +56,7 @@ export default function ShopOwnerDashboard() {
     const { data: productData, error: productError } = await supabase
       .from("shop_products").select("id, product_name, category, unit, price, stock_status, updated_at")
       .eq("shop_id", assignment.shop_id).order("updated_at", { ascending: false });
-    if (productError) setError("Could not load your prices. Please check the database setup.");
+    if (productError) setError(t("Could not load your prices. Please check the database setup."));
     else setProducts((productData ?? []) as Product[]);
 
     const { data: notificationData, error: notificationError } = await supabase
@@ -76,7 +76,7 @@ export default function ShopOwnerDashboard() {
       .update({ is_read: true })
       .eq("id", notificationId);
     if (readError) {
-      setError("Could not mark notification as read.");
+      setError(t("Could not mark notification as read."));
       return;
     }
     setNotifications((current) => current.map((item) => item.id === notificationId ? { ...item, is_read: true } : item));
@@ -85,11 +85,11 @@ export default function ShopOwnerDashboard() {
   function saveShopLocation() {
     if (!shop) return;
     if (!("geolocation" in navigator)) {
-      setLocationNotice("This browser does not support GPS location.");
+      setLocationNotice(t("This browser does not support GPS location."));
       return;
     }
     setLocationBusy(true);
-    setLocationNotice("Waiting for location permission...");
+    setLocationNotice(t("Waiting for location permission..."));
     navigator.geolocation.getCurrentPosition(
       async (position) => {
         const { error: locationError } = await supabase
@@ -119,7 +119,7 @@ export default function ShopOwnerDashboard() {
     const latitude = Number(manualLatitude);
     const longitude = Number(manualLongitude);
     if (!manualLatitude.trim() || !manualLongitude.trim() || !Number.isFinite(latitude) || !Number.isFinite(longitude) || latitude < -90 || latitude > 90 || longitude < -180 || longitude > 180) {
-      setLocationNotice("Enter valid coordinates. Latitude must be between -90 and 90; longitude between -180 and 180.");
+      setLocationNotice(t("Enter valid coordinates. Latitude must be between -90 and 90; longitude between -180 and 180."));
       return;
     }
     setLocationBusy(true);
@@ -153,7 +153,7 @@ export default function ShopOwnerDashboard() {
     if (!shop) return;
     const numericPrice = Number(price);
     if (!Number.isFinite(numericPrice) || numericPrice <= 0) {
-      setError("Enter a valid price greater than zero."); return;
+      setError(t("Enter a valid price greater than zero.")); return;
     }
     setBusy(true); setError(""); setNotice("");
     const values = { product_name: name.trim(), category, unit: unit.trim(), price: numericPrice, stock_status: stockStatus, updated_at: new Date().toISOString() };
@@ -172,7 +172,7 @@ export default function ShopOwnerDashboard() {
     setError(""); setNotice("");
     const { error: deleteError } = await supabase.from("shop_products").delete().eq("id", id);
     if (deleteError) setError(deleteError.message);
-    else { setNotice("Product price deleted."); await loadData(); }
+    else { setNotice(t("Product price deleted.")); await loadData(); }
   }
 
   async function signOut() {
