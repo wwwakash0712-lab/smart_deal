@@ -12,6 +12,7 @@ create table if not exists public.price_issue_reports (
   created_at timestamptz not null default now()
 );
 alter table public.price_issue_reports enable row level security;
+revoke all on table public.price_issue_reports from public, anon, authenticated;
 grant insert on public.price_issue_reports to anon, authenticated;
 grant select, update on public.price_issue_reports to authenticated;
 drop policy if exists "Customers can submit price reports" on public.price_issue_reports;
