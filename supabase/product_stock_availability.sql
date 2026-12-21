@@ -21,10 +21,10 @@ select
   shop_products.category,
   shop_products.unit,
   shop_products.price,
-  shop_products.stock_status,
   shop_products.updated_at,
   shops.shop_name,
-  shops.area
+  shops.area,
+  shop_products.stock_status
 from public.shop_products
 join public.shops on shops.id = shop_products.shop_id
 where shops.status = 'approved';
