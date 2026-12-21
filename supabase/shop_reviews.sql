@@ -16,7 +16,7 @@ on public.shop_reviews(shop_id, status, created_at desc);
 
 alter table public.shop_reviews enable row level security;
 
-revoke all on table public.shop_reviews from anon, authenticated;
+revoke all on table public.shop_reviews from public, anon, authenticated;
 grant select, insert on table public.shop_reviews to anon;
 grant select, insert, update on table public.shop_reviews to authenticated;
 
