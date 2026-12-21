@@ -14,7 +14,7 @@ export default function manifest(): MetadataRoute.Manifest {
     lang: "en-IN",
     categories: ["shopping", "lifestyle"],
     icons: [
-      { src: "/smart-deal-icon.svg", sizes: "any", type: "image/svg+xml", purpose: "any maskable" },
+      { src: "/smart-deal-icon.svg", sizes: "any", type: "image/svg+xml", purpose: "maskable" },
     ],
   };
 }
