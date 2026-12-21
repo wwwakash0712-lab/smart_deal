@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { supabase } from "@/lib/supabase";
 import CustomerNav from "../components/CustomerNav";
+import { useLanguage } from "../components/LanguageProvider";
 
 type Price = {
   id: string; shop_id: string; product_name: string; category: string; unit: string;
@@ -21,7 +22,7 @@ function freshness(value: string) {
   return { label: `Last updated ${new Date(value).toLocaleDateString("en-IN")}`, stale: true };
 }
 
-export default function ComparePage() {
+export default function ComparePage() {\n  const { t } = useLanguage();
   const [prices, setPrices] = useState<Price[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
@@ -150,12 +151,12 @@ export default function ComparePage() {
       <CustomerNav />
       <section className="page-shell">
         <div className="page-heading">
-          <span className="eyebrow">COMPARE BEFORE YOU BUY</span>
-          <h1>Compare shop prices</h1>
-          <p>Compare the same product and pack size across approved Trichy shops.</p>
+          <span className="eyebrow">{t("COMPARE BEFORE YOU BUY")}</span>
+          <h1>{t("Compare shop prices")}</h1>
+          <p>{t("Compare the same product and pack size across approved Trichy shops.")}</p>
         </div>
         <div className="page-filters compare-page-filters">
-          <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search product or shop..." aria-label="Search prices" />
+          <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder={t("Search product or shop...")} aria-label="Search prices" />
           <select value={area} onChange={(e) => setArea(e.target.value)} aria-label="Filter by area">{areas.map((a) => <option key={a}>{a}</option>)}</select>
           <select value={category} onChange={(e) => setCategory(e.target.value)} aria-label="Filter by category">{categories.map((c) => <option key={c}>{c}</option>)}</select>
           <select value={sort} onChange={(e) => setSort(e.target.value)} aria-label="Sort comparison results">
@@ -164,7 +165,7 @@ export default function ComparePage() {
         </div>
         <p className="compare-result-count">{groups.length} products matched · {filtered.length} price entries</p>
         {notice && <p className="admin-success" role="status">{notice}</p>}
-        {loading ? <p className="shops-status">Loading shop prices...</p> : groups.length === 0 ? <p className="shops-status">No matching prices found.</p> : (
+        {loading ? <p className="shops-status">{t("Loading shop prices...")}</p> : groups.length === 0 ? <p className="shops-status">{t("No matching prices found.")}</p> : (
           <div className="comparison-grid">
             {groups.map((items) => {
               const available = items.filter((p) => p.stock_status !== "out_of_stock");
@@ -178,7 +179,7 @@ export default function ComparePage() {
                     {available.length > 1 && high > low && <span className="comparison-savings">Save up to ₹{(high - low).toFixed(2)}</span>}
                   </div>
                   <button type="button" className="add-shopping-item" onClick={() => addToList(items[0])}>
-                    {added === items[0].product_name.trim().toLowerCase() + "__" + items[0].unit.trim().toLowerCase() ? "✓ Added to my list" : "+ Add to shopping list"}
+                    {added === items[0].product_name.trim().toLowerCase() + "__" + items[0].unit.trim().toLowerCase() ? "✓ " + t("Added to my list") : "+ " + t("Add to shopping list")}
                   </button>
                   <div className="comparison-shop-list">
                     {items.map((p) => {
@@ -193,9 +194,9 @@ export default function ComparePage() {
                             <span className={"stock-status-note " + p.stock_status + "_note"}>{stock(p.stock_status)[1]}</span>
                             <span className={"price-freshness " + (fresh.stale ? "price-stale" : "")}>{fresh.label}</span>
                             <div className="compare-row-links">
-                              <Link className="small-shop-link" href={"/shops/" + p.shop_id}>Shop details</Link>
-                              <button type="button" className="history-link" onClick={() => showHistory(p)}>{historyFor === p.id ? "Hide history" : "Price history"}</button>
-                              <button type="button" className="report-one-price" onClick={() => { setReport(p); setReason(""); }}>Report</button>
+                              <Link className="small-shop-link" href={"/shops/" + p.shop_id}>{t("Shop details")}</Link>
+                              <button type="button" className="history-link" onClick={() => showHistory(p)}>{historyFor === p.id ? "Hide history" : t("Price history")}</button>
+                              <button type="button" className="report-one-price" onClick={() => { setReport(p); setReason(""); }}>{t("Report")}</button>
                             </div>
                             {historyFor === p.id && <div className="price-history-panel">
                               <strong>Recent price updates</strong>
