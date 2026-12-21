@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useLanguage } from "./LanguageProvider";
 
 const links = [
   { href: "/", label: "Home" },
@@ -13,12 +14,13 @@ const links = [
 
 export default function CustomerNav() {
   const pathname = usePathname();
+  const { language, toggle, t } = useLanguage();
   return (
     <header className="topbar customer-topbar">
       <Link className="brand" href="/"><span className="brand-mark">S</span> Smart Deal</Link>
       <nav className="customer-nav">
         {links.map((link) => (
-          <Link key={link.href} href={link.href} className={pathname === link.href || (link.href === "/account" && pathname.startsWith("/account")) ? "active" : ""}>{link.label}</Link>
+          <Link key={link.href} href={link.href} className={pathname === link.href || (link.href === "/account" && pathname.startsWith("/account")) ? "active" : ""}>{t(link.label)}</Link>
         ))}
       </nav>
     </header>
