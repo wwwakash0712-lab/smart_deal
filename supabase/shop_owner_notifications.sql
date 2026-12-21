@@ -42,6 +42,10 @@ on public.shop_owner_notifications for insert to authenticated
 with check (exists (
   select 1 from public.admin_users
   where admin_users.user_id = auth.uid()
+) and exists (
+  select 1 from public.price_issue_reports
+  where price_issue_reports.id = shop_owner_notifications.report_id
+    and price_issue_reports.shop_id = shop_owner_notifications.shop_id
 ));
 
 
