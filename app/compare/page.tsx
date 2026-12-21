@@ -161,10 +161,10 @@ export default function ComparePage() {
           <select value={area} onChange={(e) => setArea(e.target.value)} aria-label="Filter by area">{areas.map((a) => <option key={a}>{a}</option>)}</select>
           <select value={category} onChange={(e) => setCategory(e.target.value)} aria-label="Filter by category">{categories.map((c) => <option key={c}>{c}</option>)}</select>
           <select value={sort} onChange={(e) => setSort(e.target.value)} aria-label="Sort comparison results">
-            <option value="name">Product: A–Z</option><option value="cheap">Lowest available price</option><option value="saving">Biggest price difference</option>
+            <option value="name">{t("Product: A–Z")}</option><option value="cheap">{t("Lowest available price")}</option><option value="saving">{t("Biggest price difference")}</option>
           </select>
         </div>
-        <p className="compare-result-count">{groups.length} products matched · {filtered.length} price entries</p>
+        <p className="compare-result-count">{groups.length} {t("products matched")} · {filtered.length} {t("price entries")}</p>
         {notice && <p className="admin-success" role="status">{notice}</p>}
         {loading ? <p className="shops-status">{t("Loading shop prices...")}</p> : groups.length === 0 ? <p className="shops-status">{t("No matching prices found.")}</p> : (
           <div className="comparison-grid">
@@ -176,7 +176,7 @@ export default function ComparePage() {
               return (
                 <article className="comparison-card" key={items[0].id}>
                   <div className="comparison-card-heading">
-                    <div><span className="product-category">{items[0].category}</span><h3>{items[0].product_name}</h3><p>Same listed unit: {items[0].unit}</p></div>
+                    <div><span className="product-category">{items[0].category}</span><h3>{items[0].product_name}</h3><p>{t("Same listed unit:")} {items[0].unit}</p></div>
                     {available.length > 1 && high > low && <span className="comparison-savings">Save up to ₹{(high - low).toFixed(2)}</span>}
                   </div>
                   <button type="button" className="add-shopping-item" onClick={() => addToList(items[0])}>
@@ -190,18 +190,18 @@ export default function ComparePage() {
                         <div className={isBest ? "comparison-shop best-price" : "comparison-shop"} key={p.id}>
                           <div>
                             <strong>{p.shop_name}</strong>
-                            <span>{p.area}{isBest ? " · Best available price" : ""}</span>
+                            <span>{p.area}{isBest ? " · " + t("Best available price") : ""}</span>
                             <span className={"stock-status " + p.stock_status}>{stock(p.stock_status)[0]}</span>
                             <span className={"stock-status-note " + p.stock_status + "_note"}>{stock(p.stock_status)[1]}</span>
                             <span className={"price-freshness " + (fresh.stale ? "price-stale" : "")}>{fresh.label}</span>
                             <div className="compare-row-links">
                               <Link className="small-shop-link" href={"/shops/" + p.shop_id}>{t("Shop details")}</Link>
-                              <button type="button" className="history-link" onClick={() => showHistory(p)}>{historyFor === p.id ? "Hide history" : t("Price history")}</button>
+                              <button type="button" className="history-link" onClick={() => showHistory(p)}>{historyFor === p.id ? t("Hide history") : t("Price history")}</button>
                               <button type="button" className="report-one-price" onClick={() => { setReport(p); setReason(""); }}>{t("Report")}</button>
                             </div>
                             {historyFor === p.id && <div className="price-history-panel">
-                              <strong>Recent price updates</strong>
-                              {historyLoading ? <p>Loading history...</p> : history.length ? history.map((h) => <div key={h.id}><span>{new Date(h.recorded_at).toLocaleString("en-IN")}</span><b>₹{Number(h.price).toFixed(2)}</b></div>) : <p>{historyMessage}</p>}
+                              <strong>{t("Recent price updates")}</strong>
+                              {historyLoading ? <p>{t("Loading history...")}</p> : history.length ? history.map((h) => <div key={h.id}><span>{new Date(h.recorded_at).toLocaleString("en-IN")}</span><b>₹{Number(h.price).toFixed(2)}</b></div>) : <p>{historyMessage}</p>}
                             </div>}
                           </div>
                           <strong className="comparison-price">₹{Number(p.price).toFixed(2)}</strong>
@@ -209,20 +209,20 @@ export default function ComparePage() {
                       );
                     })}
                   </div>
-                  {!best && <p className="compare-no-stock">All listed shops currently mark this product out of stock. Please confirm before visiting.</p>}
+                  {!best && <p className="compare-no-stock">{t("All listed shops currently mark this product out of stock. Please confirm before visiting.")}</p>}
                 </article>
               );
             })}
           </div>
         )}
         {report && <div className="detail-review-form report-form">
-          <h3>Report incorrect price</h3><p>{report.product_name} · {report.shop_name} · ₹{Number(report.price).toFixed(2)}</p>
-          <label>What is wrong?<textarea value={reason} onChange={(e) => setReason(e.target.value)} rows={3} maxLength={500} /></label>
-          <button className="primary-button" disabled={!reason.trim()} onClick={submit}>Submit report</button>
-          <button className="text-button" onClick={() => setReport(null)}>Cancel</button>
+          <h3>{t("Report incorrect price")}</h3><p>{report.product_name} · {report.shop_name} · ₹{Number(report.price).toFixed(2)}</p>
+          <label>{t("What is wrong?")}<textarea value={reason} onChange={(e) => setReason(e.target.value)} rows={3} maxLength={500} /></label>
+          <button className="primary-button" disabled={!reason.trim()} onClick={submit}>{t("Submit report")}</button>
+          <button className="text-button" onClick={() => setReport(null)}>{t("Cancel")}</button>
         </div>}
       </section>
-      <footer><Link className="brand footer-brand" href="/"><span className="brand-mark">S</span> Smart Deal</Link><span>Made for smarter shopping in Trichy.</span><span>© 2026 Smart Deal</span></footer>
+      <footer><Link className="brand footer-brand" href="/"><span className="brand-mark">S</span> Smart Deal</Link><span>{t("Made for smarter shopping in Trichy.")}</span><span>© 2026 Smart Deal</span></footer>
     </main>
   );
 }
