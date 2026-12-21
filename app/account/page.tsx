@@ -128,8 +128,8 @@ export default function CustomerAccountPage() {
       <section className="page-shell account-shell">
         <div className="page-heading">
           <span className="eyebrow">YOUR SMART DEAL ACCOUNT</span>
-          <h1>{user ? "Your profile" : mode === "signup" ? "Create your account" : "Welcome back"}</h1>
-          <p>{user ? "Manage your details and keep your shopping experience connected." : "Create an account to save your shopping list and find better local deals."}</p>
+          <h1>{user ? t("Your profile") : mode === "signup" ? t("Create your account") : t("Welcome back")}</h1>
+          <p>{user ? t("Manage your details and keep your shopping experience connected.") : t("Create an account to save your shopping list and find better local deals.")}</p>
         </div>
 
         <div className="account-card">
@@ -142,26 +142,26 @@ export default function CustomerAccountPage() {
               </div>
               <form className="account-form" onSubmit={saveProfile}>
                 <label>{t("Full name")}
-                  <input name="full_name" autoComplete="name" value={fullName} onChange={e => setFullName(e.target.value)} placeholder="Enter your full name" required />
+                  <input name="full_name" autoComplete="name" value={fullName} onChange={e => setFullName(e.target.value)} placeholder={t("Enter your full name")} required />
                 </label>
                 <label>{t("Mobile number")}
-                  <input name="phone" type="tel" autoComplete="tel" inputMode="tel" pattern="[0-9+() -]{8,18}" value={phone} onChange={e => setPhone(e.target.value)} placeholder="Enter mobile number" />
+                  <input name="phone" type="tel" autoComplete="tel" inputMode="tel" pattern="[0-9+() -]{8,18}" value={phone} onChange={e => setPhone(e.target.value)} placeholder={t("Enter mobile number")} />
                 </label>
                 <label>{t("Your area")}
                   <select name="area" value={TRICHY_AREAS.includes(area) ? area : area ? "Other" : ""} onChange={e => setArea(e.target.value === "Other" ? "" : e.target.value)}>
-                    <option value="">Select your area</option>
+                    <option value="">{t("Select your area")}</option>
                     {TRICHY_AREAS.map(item => <option key={item} value={item}>{item}</option>)}
-                    <option value="Other">Other area</option>
+                    <option value="Other">{t("Other area")}</option>
                   </select>
-                  {!TRICHY_AREAS.includes(area) && <input name="custom_area" autoComplete="address-level2" value={area} onChange={e => setArea(e.target.value)} placeholder="Type your area / locality" />}
+                  {!TRICHY_AREAS.includes(area) && <input name="custom_area" autoComplete="address-level2" value={area} onChange={e => setArea(e.target.value)} placeholder={t("Type your area / locality")} />}
                 </label>
                 {notice && <p className="admin-success" role="status">{notice}</p>}
                 {error && <p className="admin-error" role="alert">{error}</p>}
-                <button className="primary-button" type="submit" disabled={busy}>{busy ? "Saving..." : "Save profile"}</button>
+                <button className="primary-button" type="submit" disabled={busy}>{busy ? t("Saving...") : t("Save profile")}</button>
               </form>
               <div className="account-actions">
-                <Link className="primary-button" href="/shopping-list">Open my shopping list</Link>
-                <button className="outline-button" type="button" onClick={handleLogout} disabled={busy}>{busy ? "Please wait..." : "Log out"}</button>
+                <Link className="primary-button" href="/shopping-list">{t("Open my shopping list")}</Link>
+                <button className="outline-button" type="button" onClick={handleLogout} disabled={busy}>{busy ? t("Please wait...") : t("Log out")}</button>
               </div>
             </>
           ) : (
@@ -172,19 +172,19 @@ export default function CustomerAccountPage() {
               </div>
               <form className="account-form" onSubmit={handleSubmit}>
                 {mode === "signup" && <>
-                  <label>Full name
-                    <input name="full_name" autoComplete="name" value={fullName} onChange={e => setFullName(e.target.value)} placeholder="Enter your full name" required />
+                  <label>{t("Full name")}
+                    <input name="full_name" autoComplete="name" value={fullName} onChange={e => setFullName(e.target.value)} placeholder={t("Enter your full name")} required />
                   </label>
-                  <label>Mobile number
-                    <input name="phone" type="tel" autoComplete="tel" inputMode="tel" pattern="[0-9+() -]{8,18}" value={phone} onChange={e => setPhone(e.target.value)} placeholder="Enter mobile number" />
+                  <label>{t("Mobile number")}
+                    <input name="phone" type="tel" autoComplete="tel" inputMode="tel" pattern="[0-9+() -]{8,18}" value={phone} onChange={e => setPhone(e.target.value)} placeholder={t("Enter mobile number")} />
                   </label>
-                  <label>Your area
+                  <label>{t("Your area")}
                     <select name="area" value={TRICHY_AREAS.includes(area) ? area : area ? "Other" : ""} onChange={e => setArea(e.target.value === "Other" ? "" : e.target.value)}>
                     <option value="">Select your area</option>
                     {TRICHY_AREAS.map(item => <option key={item} value={item}>{item}</option>)}
                     <option value="Other">Other area</option>
                   </select>
-                  {!TRICHY_AREAS.includes(area) && <input name="custom_area" autoComplete="address-level2" value={area} onChange={e => setArea(e.target.value)} placeholder="Type your area / locality" />}
+                  {!TRICHY_AREAS.includes(area) && <input name="custom_area" autoComplete="address-level2" value={area} onChange={e => setArea(e.target.value)} placeholder={t("Type your area / locality")} />}
                   </label>
                 </>}
                 <label>{t("Email address")}
@@ -193,18 +193,18 @@ export default function CustomerAccountPage() {
                 <label>{t("Password")}
                   <input type="password" name="password" autoComplete={mode === "signup" ? "new-password" : "current-password"} minLength={6} value={password} onChange={e => setPassword(e.target.value)} required />
                 </label>
-                {mode === "signup" && <p className="account-hint">Your name, mobile number and area will be saved in your Smart Deal profile. Use at least 6 characters for your password.</p>}
+                {mode === "signup" && <p className="account-hint">{t("Your name, mobile number and area will be saved in your Smart Deal profile. Use at least 6 characters for your password.")}</p>}
                 {error && <p className="admin-error" role="alert">{error}</p>}
                 {notice && <p className="admin-success" role="status">{notice}</p>}
-                <button className="primary-button" type="submit" disabled={busy}>{busy ? "Please wait..." : mode === "signup" ? "Create account" : "Log in"}</button>
-                {mode === "login" && <p className="account-switch"><Link href="/account/forgot-password">Forgot your password?</Link></p>}
+                <button className="primary-button" type="submit" disabled={busy}>{busy ? t("Please wait...") : mode === "signup" ? t("Create account") : t("Log in")}</button>
+                {mode === "login" && <p className="account-switch"><Link href="/account/forgot-password">{t("Forgot your password?")}</Link></p>}
               </form>
-              <p className="account-switch">{mode === "signup" ? "Already have an account?" : "New to Smart Deal?"} <button type="button" onClick={() => { setMode(mode === "signup" ? "login" : "signup"); setError(""); setNotice(""); }}>{mode === "signup" ? "Log in" : "Create account"}</button></p>
+              <p className="account-switch">{mode === "signup" ? t("Already have an account?") : t("New to Smart Deal?")} <button type="button" onClick={() => { setMode(mode === "signup" ? "login" : "signup"); setError(""); setNotice(""); }}>{mode === "signup" ? t("Log in") : t("Create account")}</button></p>
             </>
           )}
         </div>
       </section>
-      <footer><Link className="brand footer-brand" href="/"><span className="brand-mark">S</span> Smart Deal</Link><span>Made for smarter shopping in Trichy.</span><span>© 2026 Smart Deal</span></footer>
+      <footer><Link className="brand footer-brand" href="/"><span className="brand-mark">S</span> Smart Deal</Link><span>{t("Made for smarter shopping in Trichy.")}</span><span>© 2026 Smart Deal</span></footer>
     </main>
   );
 }
