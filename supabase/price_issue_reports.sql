@@ -16,7 +16,7 @@ grant insert on public.price_issue_reports to anon, authenticated;
 grant select, update on public.price_issue_reports to authenticated;
 drop policy if exists "Customers can submit price reports" on public.price_issue_reports;
 create policy "Customers can submit price reports" on public.price_issue_reports
-for insert to anon, authenticated with check (status = 'pending' and length(trim(report_reason)) between 1 and 500);
+for insert to anon, authenticated with check (status = 'pending' and length(trim(report_reason)) between 1 and 500 and public.is_approved_shop(shop_id));
 drop policy if exists "Admins can read price reports" on public.price_issue_reports;
 create policy "Admins can read price reports" on public.price_issue_reports
 for select to authenticated using (exists (select 1 from public.admin_users where user_id = auth.uid()));
