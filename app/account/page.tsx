@@ -21,7 +21,8 @@ type AccountUser = {
   user_metadata?: { full_name?: string; phone?: string; area?: string };
 };
 
-export default function CustomerAccountPage() {\n  const { t } = useLanguage();
+export default function CustomerAccountPage() {
+  const { t } = useLanguage();
   const router = useRouter();
   const [mode, setMode] = useState<"login" | "signup">("signup");
   const [user, setUser] = useState<AccountUser | null>(null);
