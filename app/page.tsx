@@ -1,3 +1,70 @@
 import Link from "next/link";
 import CustomerNav from "./components/CustomerNav";
-export default function Home(){return <main><CustomerNav/><section className="hero home-hero"><div className="hero-copy"><span className="eyebrow">YOUR LOCAL PRICE FINDER</span><h1>Shop smart.<br/><span>Save more.</span></h1><p>Compare everyday prices from local shops in Trichy — all in one place.</p><div className="home-actions"><Link className="primary-button" href="/compare">Compare prices →</Link><Link className="secondary-button" href="/shops">Find nearby shops</Link></div><div className="hero-note"><span className="live-dot"/> Starting in Tiruchirappalli</div></div><div className="hero-art" aria-label="Shopping bags illustration"><div className="sun-shape"/><div className="bag bag-back"><span>fresh</span></div><div className="bag bag-front"><span>smart<br/>choice</span></div><div className="hero-sticker">GOOD<br/>DEALS<br/>NEAR YOU</div><div className="floating-leaf">✳</div></div></section><section className="home-feature-grid"><Link href="/shops" className="home-feature-card"><span>🏪</span><h2>Find local shops</h2><p>Browse approved shops around Trichy and view their details.</p><strong>Explore shops →</strong></Link><Link href="/compare" className="home-feature-card"><span>₹</span><h2>Compare prices</h2><p>Check product prices across shops and find the lowest price.</p><strong>Compare now →</strong></Link><Link href="/shopping-list" className="home-feature-card"><span>🛒</span><h2>My shopping list</h2><p>Build your basket and compare shop-wise totals.</p><strong>Open my list →</strong></Link></section><section className="shop-cta home-shop-cta"><div><span className="eyebrow">FOR LOCAL BUSINESSES</span><h2>Own a shop in Trichy?</h2><p>Help nearby customers discover your store and compare your latest prices.</p></div><div className="shop-cta-actions"><Link className="light-button" href="/shop-register">Register your shop →</Link><Link className="light-button" href="/shop-owner/login">Shop owner login</Link></div></section><footer><Link className="brand footer-brand" href="/"><span className="brand-mark">S</span> Smart Deal</Link><span>Made for smarter shopping in Trichy.</span><span>© 2026 Smart Deal</span></footer></main>}
+
+const shortcuts = [
+  { icon: "⌕", title: "Compare prices", description: "See the prices of everyday essentials across local shops.", href: "/compare", action: "Compare products" },
+  { icon: "⌂", title: "Find nearby shops", description: "Discover approved stores around your neighbourhood.", href: "/shops", action: "Explore shops" },
+  { icon: "▤", title: "Shopping list", description: "Keep your essentials together and compare your basket.", href: "/shopping-list", action: "Build your list" },
+];
+
+const categories = [
+  { icon: "🥬", name: "Vegetables", note: "Fresh everyday picks" },
+  { icon: "🌾", name: "Rice & grains", note: "Staples for every home" },
+  { icon: "🫙", name: "Oil & groceries", note: "Daily kitchen needs" },
+  { icon: "🧼", name: "Home essentials", note: "Things you use every day" },
+];
+
+export default function Home() {
+  return (
+    <main className="premium-home">
+      <CustomerNav />
+      <section className="premium-hero">
+        <div className="premium-hero-copy">
+          <span className="premium-kicker"><span className="premium-kicker-dot" /> SMARTER SHOPPING STARTS LOCAL</span>
+          <h1>Everyday needs.<br /><em>Better deals.</em></h1>
+          <p>Compare prices from local shops in Tiruchirappalli and make every shopping trip count.</p>
+          <div className="premium-hero-actions">
+            <Link href="/compare" className="premium-primary">Compare prices <span>↗</span></Link>
+            <Link href="/shops" className="premium-secondary">Explore local shops</Link>
+          </div>
+          <div className="premium-proof"><span>✳</span> Made for shoppers across Trichy</div>
+        </div>
+        <div className="premium-hero-visual" aria-label="Smart Deal shopping illustration">
+          <div className="premium-orbit orbit-one" /><div className="premium-orbit orbit-two" />
+          <div className="premium-sun" />
+          <div className="premium-basket"><div className="basket-handle" /><div className="basket-body"><span>✳</span><strong>GOOD<br />CHOICES</strong></div><div className="basket-items"><i /><i /><i /></div></div>
+          <div className="deal-note"><span>₹</span><div><strong>Shop local</strong><small>Save smart</small></div></div>
+          <div className="fresh-note">YOUR CITY<br /><b>YOUR SAVINGS</b></div>
+        </div>
+      </section>
+
+      <section className="premium-shortcuts" aria-label="Shopping tools">
+        <div className="premium-section-intro"><span className="premium-overline">MAKE IT SIMPLE</span><h2>What would you like to do?</h2><p>Everything you need for a smarter local shopping trip.</p></div>
+        <div className="premium-shortcut-grid">
+          {shortcuts.map((item, index) => (
+            <Link href={item.href} className="premium-shortcut" key={item.title}>
+              <span className="premium-shortcut-number">0{index + 1}</span><span className="premium-shortcut-icon">{item.icon}</span>
+              <h3>{item.title}</h3><p>{item.description}</p><strong>{item.action} <span>↗</span></strong>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section className="premium-categories">
+        <div className="premium-section-intro"><span className="premium-overline">START WITH THE ESSENTIALS</span><h2>Shop by category</h2><p>Find the everyday products you need, all in one place.</p></div>
+        <div className="premium-category-grid">
+          {categories.map((category) => (
+            <Link href="/compare" className="premium-category" key={category.name}><span>{category.icon}</span><div><h3>{category.name}</h3><p>{category.note}</p></div><b>↗</b></Link>
+          ))}
+        </div>
+        <p className="premium-data-note">Product availability and prices are shown when local shops share their latest updates.</p>
+      </section>
+
+      <section className="premium-owner-cta">
+        <div><span className="premium-overline">GROW WITH YOUR COMMUNITY</span><h2>Have a shop in Trichy?</h2><p>Bring your store online and help nearby customers discover your products and prices.</p></div>
+        <div className="premium-owner-actions"><Link href="/shop-register">Register your shop <span>↗</span></Link><Link href="/shop-owner/login">Shop owner login</Link></div>
+      </section>
+      <footer className="premium-footer"><Link className="brand footer-brand" href="/"><span className="brand-mark">S</span> Smart Deal</Link><span>Local shopping. Smarter savings. Made for Trichy.</span><span>© 2026 Smart Deal</span></footer>
+    </main>
+  );
+}
