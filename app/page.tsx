@@ -95,7 +95,7 @@ export default function Home() {
       </section>
 
       <section className="premium-categories">
-        <div className="premium-section-intro"><span className="premium-overline">{t("START WITH THE ESSENTIALS")}</span><h2>{t("Shop by category")}</h2><p>{t("{t("Find the everyday products you need, all in one place.")}")}</p></div>
+        <div className="premium-section-intro"><span className="premium-overline">{t("START WITH THE ESSENTIALS")}</span><h2>{t("Shop by category")}</h2><p>{t("Find the everyday products you need, all in one place.")}</p></div>
         <div className="premium-category-grid">
           {categories.map((category) => (
             <Link href={"/compare?category=" + encodeURIComponent(category.name)} className="premium-category" key={t(category.name)}><span>{category.icon}</span><div><h3>{category.name}</h3><p>{t(category.note)}</p></div><b>↗</b></Link>
