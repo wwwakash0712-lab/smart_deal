@@ -27,7 +27,8 @@ const categories = [
   { icon: "🧼", name: "Home essentials", note: "Things you use every day" },
 ];
 
-export default function Home() {\n  const { t } = useLanguage();
+export default function Home() {
+  const { t } = useLanguage();
   const [shops, setShops] = useState<PublicShop[]>([]);
   const [prices, setPrices] = useState<PublicPrice[]>([]);
   const [shopsLoading, setShopsLoading] = useState(true);
