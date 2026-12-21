@@ -262,6 +262,9 @@ const translations: Record<string, string> = {
   "Product price added successfully.":"பொருளின் விலை வெற்றிகரமாகச் சேர்க்கப்பட்டது.",
   "Delete this product price?":"இந்தப் பொருளின் விலையை நீக்கவா?",
   "Product price deleted.":"பொருளின் விலை நீக்கப்பட்டது.",
+  "Forgot your password?":"கடவுச்சொல் மறந்துவிட்டதா?",
+  "Signing in...":"உள்நுழைகிறது...",
+  "Login":"உள்நுழை",
   "Tamil":"தமிழ்","English":"ஆங்கிலம்"
 };
 const LanguageContext = createContext<{language:Language; toggle:()=>void; t:(value:string)=>string}>({language:"en",toggle:()=>{},t:(v)=>v});
