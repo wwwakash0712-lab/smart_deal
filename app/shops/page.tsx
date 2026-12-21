@@ -16,7 +16,8 @@ type Shop = {
 };
 type Price = { shop_id: string; product_name: string; category: string };
 
-export default function ShopsPage() {\n  const { t } = useLanguage();
+export default function ShopsPage() {
+  const { t } = useLanguage();
   const [shops, setShops] = useState<Shop[]>([]);
   const [prices, setPrices] = useState<Price[]>([]);
   const [loading, setLoading] = useState(true);
