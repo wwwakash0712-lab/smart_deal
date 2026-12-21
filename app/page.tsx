@@ -1,5 +1,17 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import CustomerNav from "./components/CustomerNav";
+import { supabase } from "@/lib/supabase";
+
+type PublicShop = {
+  id: string;
+  shop_name: string;
+  area: string;
+  products: string | null;
+};
+type PublicPrice = { shop_id: string; product_name: string };
 
 const shortcuts = [
   { icon: "⌕", title: "Compare prices", description: "See the prices of everyday essentials across local shops.", href: "/compare", action: "Compare products" },
@@ -15,6 +27,36 @@ const categories = [
 ];
 
 export default function Home() {
+  const [shops, setShops] = useState<PublicShop[]>([]);
+  const [prices, setPrices] = useState<PublicPrice[]>([]);
+  const [shopsLoading, setShopsLoading] = useState(true);
+
+  useEffect(() => {
+    let active = true;
+    (async () => {
+      const { data, error } = await supabase
+        .from("approved_shops")
+        .select("id,shop_name,area,products")
+        .order("shop_name")
+        .limit(3);
+      if (error || !data?.length) {
+        if (active) setShopsLoading(false);
+        return;
+      }
+      const approved = data as PublicShop[];
+      const { data: published } = await supabase
+        .from("public_shop_prices")
+        .select("shop_id,product_name")
+        .in("shop_id", approved.map((shop) => shop.id));
+      if (active) {
+        setShops(approved);
+        setPrices((published ?? []) as PublicPrice[]);
+        setShopsLoading(false);
+      }
+    })();
+    return () => { active = false; };
+  }, []);
+
   return (
     <main className="premium-home">
       <CustomerNav />
@@ -54,10 +96,40 @@ export default function Home() {
         <div className="premium-section-intro"><span className="premium-overline">START WITH THE ESSENTIALS</span><h2>Shop by category</h2><p>Find the everyday products you need, all in one place.</p></div>
         <div className="premium-category-grid">
           {categories.map((category) => (
-            <Link href="/compare" className="premium-category" key={category.name}><span>{category.icon}</span><div><h3>{category.name}</h3><p>{category.note}</p></div><b>↗</b></Link>
+            <Link href={"/compare?category=" + encodeURIComponent(category.name)} className="premium-category" key={category.name}><span>{category.icon}</span><div><h3>{category.name}</h3><p>{category.note}</p></div><b>↗</b></Link>
           ))}
         </div>
         <p className="premium-data-note">Product availability and prices are shown when local shops share their latest updates.</p>
+      </section>
+
+      <section className="premium-live-shops">
+        <div className="premium-section-intro">
+          <span className="premium-overline">LOCAL STORES YOU CAN TRUST</span>
+          <h2>Discover Trichy shops</h2>
+          <p>Explore stores approved by Smart Deal and see what they have listed.</p>
+        </div>
+        {shopsLoading ? (
+          <div className="premium-shop-state">Loading approved shops...</div>
+        ) : shops.length === 0 ? (
+          <div className="premium-shop-state"><span>🏪</span><div><strong>Our local shop directory is growing.</strong><p>Approved shops will appear here as they join Smart Deal.</p></div><Link href="/shops">Explore directory ↗</Link></div>
+        ) : (
+          <div className="premium-live-shop-grid">
+            {shops.map((shop) => {
+              const count = prices.filter((price) => price.shop_id === shop.id).length;
+              return (
+                <article className="premium-live-shop" key={shop.id}>
+                  <div className="premium-live-shop-icon">🏪</div>
+                  <span className="premium-live-shop-label">✓ APPROVED SHOP</span>
+                  <h3>{shop.shop_name}</h3>
+                  <p className="premium-live-shop-area">⌖ {shop.area}, Trichy</p>
+                  <p className="premium-live-shop-products">{shop.products || "Everyday essentials"}</p>
+                  <div className="premium-live-shop-bottom"><span>{count} listed price {count === 1 ? "entry" : "entries"}</span><Link href={"/shops/" + shop.id}>View shop ↗</Link></div>
+                </article>
+              );
+            })}
+          </div>
+        )}
+        <Link className="premium-all-shops" href="/shops">View all approved shops <span>↗</span></Link>
       </section>
 
       <section className="premium-owner-cta">
