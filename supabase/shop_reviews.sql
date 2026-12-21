@@ -18,7 +18,9 @@ alter table public.shop_reviews enable row level security;
 
 revoke all on table public.shop_reviews from public, anon, authenticated;
 grant select, insert on table public.shop_reviews to anon;
-grant select, insert, update on table public.shop_reviews to authenticated;
+grant select, insert on table public.shop_reviews to authenticated;
+revoke update on table public.shop_reviews from authenticated;
+grant update (status) on table public.shop_reviews to authenticated;
 
 drop policy if exists "Customers can read approved reviews for approved shops" on public.shop_reviews;
 create policy "Customers can read approved reviews for approved shops"
