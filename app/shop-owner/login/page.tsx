@@ -20,7 +20,7 @@ export default function ShopOwnerLoginPage() {
     setError("");
     const { error: loginError } = await supabase.auth.signInWithPassword({ email, password });
     if (loginError) {
-      setError("{t("Login failed. Check your email and password, or ask Smart Deal admin to create your owner account.")}");
+      setError(t("Login failed. Check your email and password, or ask Smart Deal admin to create your owner account."));
       setBusy(false);
       return;
     }
@@ -35,8 +35,8 @@ export default function ShopOwnerLoginPage() {
         <h1>{t("Shop owner login")}</h1>
         <p>{t("Sign in to add and update prices for your approved shop.")}</p>
         <form className="admin-form" onSubmit={handleLogin}>
-          <label>Email address<input type="email" value={email} onChange={e => setEmail(e.target.value)} required autoComplete="email" /></label>
-          <label>Password<input type="password" value={password} onChange={e => setPassword(e.target.value)} required autoComplete="current-password" /></label>
+          <label>{t("Email address")}<input type="email" value={email} onChange={e => setEmail(e.target.value)} required autoComplete="email" /></label>
+          <label>{t("Password")}<input type="password" value={password} onChange={e => setPassword(e.target.value)} required autoComplete="current-password" /></label>
           {error && <p className="admin-error" role="alert">{error}</p>}
           <button className="primary-button" type="submit" disabled={busy}>{busy ? t("Signing in...") : t("Login")}</button>
         </form>
