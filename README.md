@@ -16,6 +16,8 @@ This repository currently deploys the **public/customer + shop-owner app** and t
 | `/compare` | Compare product prices and report an issue |
 | `/shopping-list` | Build and compare a shopping basket |
 | `/account` | Customer signup, login and profile |
+| `/account/forgot-password` | Request a password reset email |
+| `/account/reset-password` | Set a new password from the email link |
 | `/shop-register` | Submit a shop for approval |
 | `/shop-owner/login` | Shop-owner login |
 | `/shop-owner` | Owner dashboard, prices, stock and shop location |
@@ -90,7 +92,7 @@ Only assign an approved shop. Never share the admin account with shop owners.
 2. Add the two environment variables above to Production, Preview and Development as appropriate.
 3. Deploy the `main` branch.
 4. Confirm the deployment is **Ready**, then smoke-test customer signup/login, approved shop browsing, compare, basket, shop-owner login and price update, and admin login/approval.
-5. Confirm Supabase Auth redirect URLs include the exact production domain and any preview domains that need login.
+5. Confirm Supabase Auth redirect URLs include the exact production domain and any preview domains that need login. Add `https://YOUR_PRODUCTION_DOMAIN/account/reset-password` to the allowed redirect URLs so password recovery can return to the app.
 
 ## Launch readiness checklist
 
