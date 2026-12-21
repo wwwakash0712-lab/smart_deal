@@ -57,13 +57,7 @@ create policy "Public can read prices from approved shops"
 on public.shop_products
 for select
 to anon, authenticated
-using (
-  exists (
-    select 1 from public.shops
-    where shops.id = shop_products.shop_id
-      and shops.status = 'approved'
-  )
-);
+using (public.is_approved_shop(shop_products.shop_id));
 
 drop policy if exists "Assigned owners can add prices to their shop" on public.shop_products;
 create policy "Assigned owners can add prices to their shop"
@@ -114,12 +108,13 @@ using (
     select 1 from public.shop_owner_users
     where shop_owner_users.user_id = (select auth.uid())
       and shop_owner_users.shop_id = shop_products.shop_id
+      and exists (select 1 from public.shops where shops.id = shop_products.shop_id and shops.status = 'approved')
   )
 );
 
 -- Public view contains product prices and public shop name/area only.
 create or replace view public.public_shop_prices
-with (security_invoker = true)
+with (security_invoker = false)
 as
 select
   shop_products.id,
