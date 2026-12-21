@@ -38,14 +38,14 @@ using (user_id = (select auth.uid()));
 -- Anonymous visitors can submit pending registrations only.
 alter table public.shops enable row level security;
 revoke all on table public.shops from anon, authenticated;
-grant insert on table public.shops to anon;
+grant insert on table public.shops to anon, authenticated;
 grant select on table public.shops to authenticated;
 
 drop policy if exists "Public can submit pending shop registrations" on public.shops;
 create policy "Public can submit pending shop registrations"
 on public.shops
 for insert
-to anon
+to anon, authenticated
 with check (
   status = 'pending'
   and length(trim(shop_name)) between 2 and 120
