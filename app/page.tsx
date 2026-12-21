@@ -83,7 +83,7 @@ export default function Home() {
       </section>
 
       <section className="premium-shortcuts" aria-label="Shopping tools">
-        <div className="premium-section-intro"><span className="premium-overline">MAKE IT SIMPLE</span><h2>{t("What would you like to do?")}</h2><p>{t("Everything you need for a smarter local shopping trip.")}</p></div>
+        <div className="premium-section-intro"><span className="premium-overline">{t("MAKE IT SIMPLE")}</span><h2>{t("What would you like to do?")}</h2><p>{t("Everything you need for a smarter local shopping trip.")}</p></div>
         <div className="premium-shortcut-grid">
           {shortcuts.map((item, index) => (
             <Link href={item.href} className="premium-shortcut" key={item.title}>
@@ -95,25 +95,25 @@ export default function Home() {
       </section>
 
       <section className="premium-categories">
-        <div className="premium-section-intro"><span className="premium-overline">START WITH THE ESSENTIALS</span><h2>{t("Shop by category")}</h2><p>{t("Find the everyday products you need, all in one place.")}</p></div>
+        <div className="premium-section-intro"><span className="premium-overline">{t("START WITH THE ESSENTIALS")}</span><h2>{t("Shop by category")}</h2><p>{t("{t("Find the everyday products you need, all in one place.")}")}</p></div>
         <div className="premium-category-grid">
           {categories.map((category) => (
-            <Link href={"/compare?category=" + encodeURIComponent(category.name)} className="premium-category" key={category.name}><span>{category.icon}</span><div><h3>{category.name}</h3><p>{category.note}</p></div><b>↗</b></Link>
+            <Link href={"/compare?category=" + encodeURIComponent(category.name)} className="premium-category" key={t(category.name)}><span>{category.icon}</span><div><h3>{category.name}</h3><p>{t(category.note)}</p></div><b>↗</b></Link>
           ))}
         </div>
-        <p className="premium-data-note">Product availability and prices are shown when local shops share their latest updates.</p>
+        <p className="premium-data-note">{t("Product availability and prices are shown when local shops share their latest updates.")}</p>
       </section>
 
       <section className="premium-live-shops">
         <div className="premium-section-intro">
-          <span className="premium-overline">LOCAL STORES YOU CAN TRUST</span>
+          <span className="premium-overline">{t("LOCAL STORES YOU CAN TRUST")}</span>
           <h2>{t("Discover Trichy shops")}</h2>
-          <p>Explore stores approved by Smart Deal and see what they have listed.</p>
+          <p>{t("Explore stores approved by Smart Deal and see what they have listed.")}</p>
         </div>
         {shopsLoading ? (
-          <div className="premium-shop-state">Loading approved shops...</div>
+          <div className="premium-shop-state">{t("Loading approved shops...")}</div>
         ) : shops.length === 0 ? (
-          <div className="premium-shop-state"><span>🏪</span><div><strong>Our local shop directory is growing.</strong><p>Approved shops will appear here as they join Smart Deal.</p></div><Link href="/shops">Explore directory ↗</Link></div>
+          <div className="premium-shop-state"><span>🏪</span><div><strong>{t("Our local shop directory is growing.")}</strong><p>{t("Approved shops will appear here as they join Smart Deal.")}</p></div><Link href="/shops">{t("Explore directory ↗")}</Link></div>
         ) : (
           <div className="premium-live-shop-grid">
             {shops.map((shop) => {
@@ -121,24 +121,24 @@ export default function Home() {
               return (
                 <article className="premium-live-shop" key={shop.id}>
                   <div className="premium-live-shop-icon">🏪</div>
-                  <span className="premium-live-shop-label">✓ APPROVED SHOP</span>
+                  <span className="premium-live-shop-label">✓ {t("APPROVED SHOP")}</span>
                   <h3>{shop.shop_name}</h3>
                   <p className="premium-live-shop-area">⌖ {shop.area}, Trichy</p>
-                  <p className="premium-live-shop-products">{shop.products || "Everyday essentials"}</p>
-                  <div className="premium-live-shop-bottom"><span>{count} listed price {count === 1 ? "entry" : "entries"}</span><Link href={"/shops/" + shop.id}>View shop ↗</Link></div>
+                  <p className="premium-live-shop-products">{shop.products || t("Everyday essentials")}</p>
+                  <div className="premium-live-shop-bottom"><span>{count} {t("listed price")} {count === 1 ? t("entry") : t("entries")}</span><Link href={"/shops/" + shop.id}>{t("View shop ↗")}</Link></div>
                 </article>
               );
             })}
           </div>
         )}
-        <Link className="premium-all-shops" href="/shops">View all approved shops <span>↗</span></Link>
+        <Link className="premium-all-shops" href="/shops">{t("View all approved shops")} <span>↗</span></Link>
       </section>
 
       <section className="premium-owner-cta">
-        <div><span className="premium-overline">GROW WITH YOUR COMMUNITY</span><h2>Have a shop in Trichy?</h2><p>Bring your store online and help nearby customers discover your products and prices.</p></div>
-        <div className="premium-owner-actions"><Link href="/shop-register">Register your shop <span>↗</span></Link><Link href="/shop-owner/login">Shop owner login</Link></div>
+        <div><span className="premium-overline">{t("GROW WITH YOUR COMMUNITY")}</span><h2>{t("Have a shop in Trichy?")}</h2><p>{t("Bring your store online and help nearby customers discover your products and prices.")}</p></div>
+        <div className="premium-owner-actions"><Link href="/shop-register">{t("Register your shop")} <span>↗</span></Link><Link href="/shop-owner/login">{t("Shop owner login")}</Link></div>
       </section>
-      <footer className="premium-footer"><Link className="brand footer-brand" href="/"><span className="brand-mark">S</span> Smart Deal</Link><span>Local shopping. Smarter savings. Made for Trichy.</span><span>© 2026 Smart Deal</span></footer>
+      <footer className="premium-footer"><Link className="brand footer-brand" href="/"><span className="brand-mark">S</span> Smart Deal</Link><span>{t("Local shopping. Smarter savings. Made for Trichy.")}</span><span>© 2026 Smart Deal</span></footer>
     </main>
   );
 }
