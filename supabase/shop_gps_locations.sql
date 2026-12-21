@@ -15,34 +15,40 @@ alter table public.shops
   add constraint shops_longitude_range_check
     check (longitude is null or longitude between -180 and 180);
 
--- Owners can update only the two GPS columns; RLS restricts this to their approved shop.
+-- Column-level grants keep owner edits limited to GPS and admin edits limited to status.
 grant update (latitude, longitude) on public.shops to authenticated;
+grant select (latitude, longitude) on public.shops to anon, authenticated;
 
+-- One update policy covers the two authorized use cases; column grants enforce the field boundary.
+drop policy if exists "Admins can approve or reject shops" on public.shops;
 drop policy if exists "Owners can update GPS for their approved shop" on public.shops;
-create policy "Owners can update GPS for their approved shop"
+drop policy if exists "Admins or assigned owners can update permitted shop fields" on public.shops;
+create policy "Admins or assigned owners can update permitted shop fields"
 on public.shops
 for update
 to authenticated
 using (
-  status = 'approved'
-  and exists (
-    select 1 from public.shop_owner_users
-    where shop_owner_users.shop_id = shops.id
-      and shop_owner_users.user_id = (select auth.uid())
+  exists (select 1 from public.admin_users a where a.user_id = (select auth.uid()))
+  or (
+    status = 'approved'
+    and exists (
+      select 1 from public.shop_owner_users o
+      where o.shop_id = shops.id and o.user_id = (select auth.uid())
+    )
   )
 )
 with check (
-  status = 'approved'
-  and exists (
-    select 1 from public.shop_owner_users
-    where shop_owner_users.shop_id = shops.id
-      and shop_owner_users.user_id = (select auth.uid())
+  exists (select 1 from public.admin_users a where a.user_id = (select auth.uid()))
+  or (
+    status = 'approved'
+    and exists (
+      select 1 from public.shop_owner_users o
+      where o.shop_id = shops.id and o.user_id = (select auth.uid())
+    )
   )
 );
 
 -- The invoker view reads only approved rows through the shops RLS policy.
-grant select (latitude, longitude) on public.shops to anon, authenticated;
-
 create or replace view public.approved_shops
 with (security_invoker = true)
 as
