@@ -195,6 +195,7 @@ export default function CustomerAccountPage() {
                 {error && <p className="admin-error" role="alert">{error}</p>}
                 {notice && <p className="admin-success" role="status">{notice}</p>}
                 <button className="primary-button" type="submit" disabled={busy}>{busy ? "Please wait..." : mode === "signup" ? "Create account" : "Log in"}</button>
+                {mode === "login" && <p className="account-switch"><Link href="/account/forgot-password">Forgot your password?</Link></p>}
               </form>
               <p className="account-switch">{mode === "signup" ? "Already have an account?" : "New to Smart Deal?"} <button type="button" onClick={() => { setMode(mode === "signup" ? "login" : "signup"); setError(""); setNotice(""); }}>{mode === "signup" ? "Log in" : "Create account"}</button></p>
             </>
