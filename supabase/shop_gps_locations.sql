@@ -40,18 +40,17 @@ with check (
   )
 );
 
--- The security-invoker public view needs column-level read permission.
+-- The invoker view reads only approved rows through the shops RLS policy.
 grant select (latitude, longitude) on public.shops to anon, authenticated;
 
--- Public view exposes coordinates only for approved shops.
 create or replace view public.approved_shops
-with (security_invoker = false)
+with (security_invoker = true)
 as
 select id, shop_name, area, products, created_at, latitude, longitude
 from public.shops
 where status = 'approved';
 
-revoke all on public.approved_shops from public;
+revoke all on public.approved_shops from public, anon, authenticated;
 grant select on public.approved_shops to anon, authenticated;
 
 notify pgrst, 'reload schema';
