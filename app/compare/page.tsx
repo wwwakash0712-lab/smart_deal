@@ -22,7 +22,8 @@ function freshness(value: string) {
   return { label: `Last updated ${new Date(value).toLocaleDateString("en-IN")}`, stale: true };
 }
 
-export default function ComparePage() {\n  const { t } = useLanguage();
+export default function ComparePage() {
+  const { t } = useLanguage();
   const [prices, setPrices] = useState<Price[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
