@@ -27,11 +27,7 @@ for select
 to anon, authenticated
 using (
   status = 'approved'
-  and exists (
-    select 1 from public.shops
-    where shops.id = shop_reviews.shop_id
-      and shops.status = 'approved'
-  )
+  and public.is_approved_shop(shop_reviews.shop_id)
 );
 
 drop policy if exists "Customers can submit pending reviews" on public.shop_reviews;
@@ -44,11 +40,7 @@ with check (
   and length(trim(customer_name)) between 2 and 60
   and rating between 1 and 5
   and length(trim(review)) between 5 and 500
-  and exists (
-    select 1 from public.shops
-    where shops.id = shop_reviews.shop_id
-      and shops.status = 'approved'
-  )
+  and public.is_approved_shop(shop_reviews.shop_id)
 );
 
 drop policy if exists "Admins can read all shop reviews" on public.shop_reviews;
