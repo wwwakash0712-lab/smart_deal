@@ -39,6 +39,7 @@ export default function ShopOwnerLoginPage() {
           <label>{t("Password")}<input type="password" value={password} onChange={e => setPassword(e.target.value)} required autoComplete="current-password" /></label>
           {error && <p className="admin-error" role="alert">{error}</p>}
           <button className="primary-button" type="submit" disabled={busy}>{busy ? t("Signing in...") : t("Login")}</button>
+          <p className="account-switch"><Link href="/shop-owner/forgot-password">{t("Forgot your password?")}</Link></p>
         </form>
         <p className="admin-footnote">{t("Owner accounts are created by Smart Deal admin after shop verification.")}</p>
       </div>
