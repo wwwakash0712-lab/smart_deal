@@ -51,8 +51,8 @@ Use the Supabase project's **publishable/anon key only** in this browser app. Ne
 The app expects the existing core `shops` table and the Supabase Auth service. Run the SQL files in the Supabase SQL Editor in this order, reviewing each script and confirming success before moving on:
 
 1. `supabase/admin_security.sql` — admin membership and protected shop review function.
-2. `supabase/shop_owner_prices.sql` — owner assignments, product prices and public price view.
-3. `supabase/public_approved_shops.sql` — safe public approved-shop directory.
+2. `supabase/public_approved_shops.sql` — safe public approved-shop directory and approval-check helper.
+3. `supabase/shop_owner_prices.sql` — owner assignments, product prices and public price view.
 4. `supabase/product_stock_availability.sql` — in-stock / low-stock / out-of-stock status.
 5. `supabase/shop_gps_locations.sql` — optional GPS coordinates for approved shops.
 6. `supabase/price_issue_reports.sql` — customer price issue reports.
@@ -60,7 +60,7 @@ The app expects the existing core `shops` table and the Supabase Auth service. R
 8. `supabase/shop_owner_notifications.sql` — admin-to-owner correction notifications.
 9. `supabase/price_history.sql` — price history table, trigger and public history view.
 
-Some scripts use `create or replace view` and later scripts extend those views. Run them in the listed order. Do not paste SQL into the app or expose database credentials.
+Run the scripts in the listed order because the owner-price and review policies use the approved-shop helper created by the first public-directory scripts. Public views expose only explicitly selected fields and use the view owner's access to keep authenticated customer browsing separate from private shop-registration columns. Do not paste SQL into the app or expose database credentials.
 
 ### Create the first admin
 
