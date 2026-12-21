@@ -4,7 +4,7 @@ Smart Deal is a Trichy-first local price discovery and comparison app. Customers
 
 ## Current application
 
-This repository currently deploys the **public/customer + shop-owner app** and the admin dashboard in one Next.js deployment. The admin routes are protected at `/admin`; they are not yet a separately deployed admin application. A separate admin deployment is a remaining architecture milestone.
+This repository contains two independently deployable applications: the **Public App** (customers + shop owners) at the repository root, and the **Admin App** in `admin-app/`. The Admin App has its own Vercel project and Supabase-authenticated administrator login. It is built separately from the customer experience.
 
 ### Main routes
 
@@ -22,7 +22,7 @@ This repository currently deploys the **public/customer + shop-owner app** and t
 | `/shop-owner/login` | Shop-owner login |
 | `/shop-owner` | Owner dashboard, prices, stock and shop location |
 | `/admin/login` | Admin login |
-| `/admin` | Shop approvals, price reports and review moderation |
+| `/admin` | Legacy admin dashboard route in the Public App; use the separate Admin App for operations |
 
 ## Local development
 
@@ -88,11 +88,20 @@ Only assign an approved shop. Never share the admin account with shop owners.
 
 ## Deploy to Vercel
 
-1. Import `wwwakash0712-lab/smart_deal` into Vercel (if it is not already connected).
-2. Add the two environment variables above to Production, Preview and Development as appropriate.
-3. Deploy the `main` branch.
-4. Confirm the deployment is **Ready**, then smoke-test customer signup/login, approved shop browsing, compare, basket, shop-owner login and price update, and admin login/approval.
-5. Confirm Supabase Auth redirect URLs include the exact production domain and any preview domains that need login. Add `https://YOUR_PRODUCTION_DOMAIN/account/reset-password` to the allowed redirect URLs so password recovery can return to the app.
+### Public App
+
+1. Vercel project: `smart-deal` (repository root).
+2. Add `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` to Production, Preview and Development.
+3. Deploy the `main` branch and smoke-test customer signup/login, approved shop browsing, compare, basket, shop-owner login and price updates.
+
+### Separate Admin App
+
+1. Vercel project: `smart-deal-admin`.
+2. Set **Root Directory** to `admin-app` and keep the framework as Next.js.
+3. Add the same two public Supabase browser variables to Production, Preview and Development.
+4. Deploy `main` and use the deployment URL for administrator access. Admin sign-in is additionally checked against `public.admin_users` in Supabase; never expose or share an admin account.
+
+Confirm Supabase Auth redirect URLs include the exact Public App production domain and any preview domains that need login. Add `https://YOUR_PUBLIC_PRODUCTION_DOMAIN/account/reset-password` to the allowed redirect URLs so password recovery can return to the Public App.
 
 ## Launch readiness checklist
 
@@ -105,7 +114,7 @@ Only assign an approved shop. Never share the admin account with shop owners.
 - [ ] Test signup email confirmation and password recovery configuration in Supabase.
 - [ ] Test price updates, stock changes, issue reports, notifications and review moderation end-to-end.
 - [ ] Confirm privacy policy, terms, support contact and data-retention process before public marketing.
-- [ ] Deploy the admin dashboard as a separate application before treating the two-app architecture as complete.
+- [ ] Confirm the separate Admin App Vercel deployment is Ready and test admin login, shop approval, report notifications and review moderation.
 - [ ] Set up production monitoring, backups and a process for handling customer reports.
 
 ## Important product note
