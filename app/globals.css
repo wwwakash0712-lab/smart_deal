@@ -749,3 +749,19 @@ button:focus-visible,a:focus-visible{outline:3px solid #176b4a66;outline-offset:
 .owner-visibility-note p strong{display:block;color:#234b32;margin-bottom:2px}
 .owner-visibility-note a{font-size:10px;font-weight:800;color:#176b4a;white-space:nowrap}
 @media(max-width:760px){.owner-overview{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:17px}.owner-overview article{padding:14px}.owner-overview article strong{font-size:24px}.owner-visibility-note{align-items:flex-start;flex-wrap:wrap;padding:13px}.owner-visibility-note p{flex:1 1 calc(100% - 42px)}.owner-visibility-note a{margin-left:39px}}
+
+
+/* Trust-focused price comparison details */
+.price-stale{color:#a35b22!important}
+.compare-row-links{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:9px}
+.compare-row-links .small-shop-link,.history-link,.compare-row-links .report-one-price{font-size:10px;font-weight:750;color:#176b4a}
+.history-link,.compare-row-links .report-one-price{padding:0;border:0;background:transparent;cursor:pointer}
+.compare-row-links .report-one-price{color:#8a5540}
+.price-history-panel{margin-top:12px;padding:12px;border:1px solid #e4ece2;border-radius:10px;background:#f8fbf7}
+.price-history-panel>strong{display:block;margin-bottom:8px;font-size:11px;color:#3d5944}
+.price-history-panel>div{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-top:1px solid #e8eee6;font-size:10px}
+.price-history-panel>div span,.price-history-panel>p{color:#7b877d}
+.price-history-panel>div b{color:#176b4a}
+.price-history-panel>p{margin:4px 0;font-size:10px}
+.compare-no-stock{margin:12px 0 0;padding:10px 12px;border-radius:9px;background:#fff6ed;color:#87542a;font-size:10px;line-height:1.5}
+@media(max-width:760px){.compare-row-links{gap:10px}.price-history-panel{padding:10px}}
