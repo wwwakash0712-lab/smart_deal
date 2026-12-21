@@ -29,6 +29,7 @@ export default function LoginPage() {
       {error && <p className="error">{error}</p>}
       <button disabled={busy}>{busy ? "Verifying access…" : "Sign in securely"}</button>
     </form>
+    <p style={{textAlign:"right",marginTop:14}}><a href="/forgot-password">Forgot password?</a></p>
     <p className="footnote">Access is restricted to approved Smart Deal administrators.</p>
   </section></main>;
 }
