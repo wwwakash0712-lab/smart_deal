@@ -299,6 +299,21 @@ const translations: Record<string, string> = {
   "Login": "உள்நுழை",
   "Tamil": "தமிழ்",
   "English": "ஆங்கிலம்",
+  "Groceries": "மளிகைப் பொருட்கள்",
+  "Rice": "அரிசி",
+  "Cooking Oil": "சமையல் எண்ணெய்",
+  "Dal and Pulses": "பருப்பு வகைகள்",
+  "Fruits": "பழங்கள்",
+  "Home Needs": "வீட்டுத் தேவைகள்",
+  "Other": "மற்றவை",
+  "Updated": "புதுப்பிக்கப்பட்டது",
+  "products": "பொருட்கள்",
+  "Shop price overview": "கடை விலை விவரம்",
+  "e.g. 10.7905": "உதா. 10.7905",
+  "e.g. 78.7047": "உதா. 78.7047",
+  "e.g. Ponni rice": "உதா. பொன்னி அரிசி",
+  "e.g. 1 kg, 1 litre, 500 g": "உதா. 1 கிலோ, 1 லிட்டர், 500 கிராம்",
+  "e.g. 75": "உதா. 75",
 };
 const LanguageContext = createContext<{language:Language; toggle:()=>void; t:(value:string)=>string}>({language:"en",toggle:()=>{},t:(v)=>v});
 export function LanguageProvider({children}:{children:React.ReactNode}) {
