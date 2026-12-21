@@ -9,10 +9,9 @@ create table if not exists public.shop_owner_notifications (
 );
 
 alter table public.shop_owner_notifications enable row level security;
-grant select on public.shop_owner_notifications to authenticated;
-revoke update on public.shop_owner_notifications from authenticated;
-grant update (is_read) on public.shop_owner_notifications to authenticated;
-grant insert on public.shop_owner_notifications to authenticated;
+revoke all on table public.shop_owner_notifications from public, anon, authenticated;
+grant select, insert on table public.shop_owner_notifications to authenticated;
+grant update (is_read) on table public.shop_owner_notifications to authenticated;
 
 drop policy if exists "Shop owners can read their notifications" on public.shop_owner_notifications;
 create policy "Shop owners can read their notifications"
