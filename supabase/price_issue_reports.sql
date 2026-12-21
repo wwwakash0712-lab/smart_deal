@@ -14,7 +14,9 @@ create table if not exists public.price_issue_reports (
 alter table public.price_issue_reports enable row level security;
 revoke all on table public.price_issue_reports from public, anon, authenticated;
 grant insert on public.price_issue_reports to anon, authenticated;
-grant select, update on public.price_issue_reports to authenticated;
+grant select on public.price_issue_reports to authenticated;
+revoke update on public.price_issue_reports from authenticated;
+grant update (status) on public.price_issue_reports to authenticated;
 drop policy if exists "Customers can submit price reports" on public.price_issue_reports;
 create policy "Customers can submit price reports" on public.price_issue_reports
 for insert to anon, authenticated with check (status = 'pending' and length(trim(report_reason)) between 1 and 500 and public.is_approved_shop(shop_id));
