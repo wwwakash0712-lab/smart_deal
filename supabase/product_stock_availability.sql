@@ -12,7 +12,7 @@ alter table public.shop_products
   check (stock_status in ('in_stock', 'low_stock', 'out_of_stock'));
 
 create or replace view public.public_shop_prices
-with (security_invoker = true)
+with (security_invoker = false)
 as
 select
   shop_products.id,
