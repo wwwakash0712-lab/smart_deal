@@ -7,6 +7,7 @@ create table if not exists public.admin_users (
 );
 
 alter table public.admin_users enable row level security;
+grant select on public.admin_users to authenticated;
 
 -- Safe predicate used by public-facing RLS policies and review submissions.
 create or replace function public.is_approved_shop(p_shop_id uuid)
