@@ -25,7 +25,7 @@ create or replace function public.record_shop_price_history()
 returns trigger
 language plpgsql
 security definer
-set search_path = public
+set search_path = ''
 as $$
 begin
   if tg_op = 'INSERT' then
