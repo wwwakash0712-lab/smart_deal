@@ -5,7 +5,7 @@ import Link from "next/link";
 import { supabase } from "@/lib/supabase";
 import CustomerNav from "../components/CustomerNav";
 
-type Price = { shop_id: string; product_name: string; unit: string; price: number; shop_name: string; area: string };
+type Price = { shop_id: string; product_name: string; unit: string; price: number; stock_status: string | null; updated_at: string | null; shop_name: string; area: string };
 type Item = { name: string; unit: string; quantity: number };
 type ItemMap = Record<string, Item>;
 
@@ -85,7 +85,7 @@ export default function ShoppingListPage() {
       const { data: approved } = await supabase.from("approved_shops").select("id,shop_name,area");
       if (!approved?.length) { if (active) setPrices([]); return; }
       const approvedIds = approved.map((shop) => shop.id);
-      const { data } = await supabase.from("public_shop_prices").select("shop_id,product_name,unit,price,shop_name,area").in("shop_id", approvedIds);
+      const { data } = await supabase.from("public_shop_prices").select("shop_id,product_name,unit,price,stock_status,updated_at,shop_name,area").in("shop_id", approvedIds);
       if (active) {
         const approvedById = new Map(approved.map((shop) => [shop.id, shop]));
         setPrices(((data ?? []) as Price[]).filter((price) => approvedById.has(price.shop_id)).map((price) => {
@@ -99,30 +99,34 @@ export default function ShoppingListPage() {
 
   const entries = Object.entries(items);
   const baskets = useMemo(() => {
-    const map = new Map<string, { name: string; area: string; total: number; keys: Set<string> }>();
+    const map = new Map<string, {
+      shopId: string; name: string; area: string;
+      itemPrices: Map<string, number>;
+    }>();
     prices.forEach((price) => {
+      if (price.stock_status === "out_of_stock") return;
       const key = price.product_name.trim().toLowerCase() + "__" + price.unit.trim().toLowerCase();
-      const item = items[key];
-      if (!item) return;
+      if (!items[key]) return;
       const basket = map.get(price.shop_id) ?? {
-        name: price.shop_name,
-        area: price.area,
-        total: 0,
-        keys: new Set<string>(),
+        shopId: price.shop_id, name: price.shop_name, area: price.area,
+        itemPrices: new Map<string, number>(),
       };
-      if (!basket.keys.has(key)) {
-        basket.total += Number(price.price) * item.quantity;
-        basket.keys.add(key);
-      }
+      const amount = Number(price.price);
+      if (!Number.isFinite(amount) || amount < 0) return;
+      const existing = basket.itemPrices.get(key);
+      if (existing === undefined || amount < existing) basket.itemPrices.set(key, amount);
       map.set(price.shop_id, basket);
     });
 
-    return Array.from(map.values()).map((basket) => ({
-      ...basket,
-      missing: entries.filter(([key]) => !basket.keys.has(key)).map(([, value]) => value.name),
-      complete: basket.keys.size === entries.length,
-    })).sort((a, b) => a.complete !== b.complete ? (a.complete ? -1 : 1) : a.total - b.total);
-  }, [prices, items]);
+    return Array.from(map.values()).map((basket) => {
+      const missing = entries.filter(([key]) => !basket.itemPrices.has(key)).map(([, value]) => value.name);
+      const total = entries.reduce((sum, [key, item]) => sum + (basket.itemPrices.get(key) ?? 0) * item.quantity, 0);
+      return {
+        shopId: basket.shopId, name: basket.name, area: basket.area, total,
+        pricedCount: basket.itemPrices.size, missing, complete: basket.itemPrices.size === entries.length,
+      };
+    }).sort((a, b) => a.complete !== b.complete ? (a.complete ? -1 : 1) : a.total - b.total);
+  }, [prices, items, entries.length]);
 
   const lowest = baskets.find((basket) => basket.complete);
 
@@ -167,15 +171,15 @@ export default function ShoppingListPage() {
 
             <div className="basket-results">
               <h2>Shop-wise basket total</h2>
-              <p className="basket-help">Complete totals are shown only when a shop has a price for every item.</p>
+              <p className="basket-help">Only available stock is counted. If a shop lists the same item more than once, its lowest available matching price is used. Complete totals include every item in your list.</p>
               {baskets.map((basket, index) => (
                 <div className={basket.complete ? (index === 0 ? "basket-shop complete cheapest-basket" : "basket-shop complete") : "basket-shop"} key={basket.name + basket.area}>
                   <div>
                     <strong>{basket.name} {index === 0 && basket.complete && <span className="basket-best-label">LOWEST TOTAL</span>}</strong>
-                    <span>{basket.area} · {basket.keys.size}/{entries.length} items priced</span>
-                    {!basket.complete && <small className="basket-missing">Missing: {basket.missing.join(", ")}</small>}
+                    <span>{basket.area} · {basket.pricedCount}/{entries.length} items priced</span>
+                    {!basket.complete && <small className="basket-missing">Unavailable / not listed: {basket.missing.join(", ")}</small>}
                   </div>
-                  {basket.complete ? <strong className="basket-total">₹{basket.total.toFixed(2)}</strong> : <span className="basket-missing">Incomplete basket</span>}
+                  {basket.complete ? <strong className="basket-total">₹{basket.total.toFixed(2)}</strong> : <span className="basket-missing">Incomplete · {basket.pricedCount} priced</span>}
                 </div>
               ))}
               {lowest && <p className="basket-footnote">Lowest complete basket: {lowest.name} at ₹{lowest.total.toFixed(2)}. Prices may change when shops update them.</p>}
