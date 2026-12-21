@@ -22,7 +22,7 @@ export default function ShopsPage() {
   const [prices, setPrices] = useState<Price[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
-  const [area, setArea] = useState(t("All areas"));
+  const [area, setArea] = useState("All areas");
   const [sort, setSort] = useState("name");
 
   useEffect(() => {
