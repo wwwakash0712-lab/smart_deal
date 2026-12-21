@@ -144,20 +144,20 @@ export default function ShoppingListPage() {
       <CustomerNav />
       <section className="page-shell">
         <div className="page-heading">
-          <span className="eyebrow">PLAN YOUR PURCHASE</span>
-          <h1>My shopping list</h1>
-          <p>Build your basket and compare shop-wise totals.</p>
-          {ready && <p className="basket-help">{userId ? saveStatus || "Your list is connected to your account." : "Log in to keep this list synced to your account."} {!userId && <Link href="/account">Log in</Link>}</p>}
+          <span className="eyebrow">{t("PLAN YOUR PURCHASE")}</span>
+          <h1>{t("My shopping list")}</h1>
+          <p>{t("Build your basket and compare shop-wise totals.")}</p>
+          {ready && <p className="basket-help">{userId ? saveStatus || t("Your list is connected to your account.") : t("Log in to keep this list synced to your account.")} {!userId && <Link href="/account">Log in</Link>}</p>}
         </div>
 
         {!ready ? (
-          <p className="shops-status">Loading your saved list...</p>
+          <p className="shops-status">{t("Loading your saved list...")}</p>
         ) : entries.length === 0 ? (
           <div className="empty-page">
             <div className="empty-icon">🛒</div>
-            <h2>{t("Your shopping list")} is empty</h2>
-            <p>Add products from price comparison to build your basket.</p>
-            <Link className="primary-button" href="/compare">Browse prices →</Link>
+            <h2>{t("Your shopping list")} {t("is empty")}</h2>
+            <p>{t("Add products from price comparison to build your basket.")}</p>
+            <Link className="primary-button" href="/compare">{t("Browse prices →")}</Link>
           </div>
         ) : (
           <>
@@ -165,34 +165,34 @@ export default function ShoppingListPage() {
               {entries.map(([key, value]) => (
                 <div className="shopping-list-item" key={key}>
                   <div><strong>{value.name}</strong><span>{value.unit}</span></div>
-                  <label>Qty<input type="number" min="1" max="99" value={value.quantity} onChange={(event) => update(key, Number(event.target.value) || 1)} /></label>
-                  <button onClick={() => setItems((current) => { const next = { ...current }; delete next[key]; return next; })}>Remove</button>
+                  <label>{t("Qty")}<input type="number" min="1" max="99" value={value.quantity} onChange={(event) => update(key, Number(event.target.value) || 1)} /></label>
+                  <button onClick={() => setItems((current) => { const next = { ...current }; delete next[key]; return next; })}>{t("Remove")}</button>
                 </div>
               ))}
             </div>
 
             <div className="basket-results">
-              <h2>Shop-wise basket total</h2>
-              <p className="basket-help">Only available stock is counted. If a shop lists the same item more than once, its lowest available matching price is used. Complete totals include every item in your list.</p>
+              <h2>{t("Shop-wise basket total")}</h2>
+              <p className="basket-help">{t("Only available stock is counted. If a shop lists the same item more than once, its lowest available matching price is used. Complete totals include every item in your list.")}</p>
               {baskets.map((basket, index) => (
                 <div className={basket.complete ? (index === 0 ? "basket-shop complete cheapest-basket" : "basket-shop complete") : "basket-shop"} key={basket.name + basket.area}>
                   <div>
-                    <strong>{basket.name} {index === 0 && basket.complete && <span className="basket-best-label">LOWEST TOTAL</span>}</strong>
+                    <strong>{basket.name} {index === 0 && basket.complete && <span className="basket-best-label">{t("LOWEST TOTAL")}</span>}</strong>
                     <span>{basket.area} · {basket.pricedCount}/{entries.length} items priced</span>
-                    {!basket.complete && <small className="basket-missing">Unavailable / not listed: {basket.missing.join(", ")}</small>}
+                    {!basket.complete && <small className="basket-missing">{t("Unavailable / not listed:")} {basket.missing.join(", ")}</small>}
                   </div>
-                  {basket.complete ? <strong className="basket-total">₹{basket.total.toFixed(2)}</strong> : <span className="basket-missing">Incomplete · {basket.pricedCount} priced</span>}
+                  {basket.complete ? <strong className="basket-total">₹{basket.total.toFixed(2)}</strong> : <span className="basket-missing">{t("Incomplete")} · {basket.pricedCount} {t("priced")}</span>}
                 </div>
               ))}
-              {lowest && <p className="basket-footnote">Lowest complete basket: {lowest.name} at ₹{lowest.total.toFixed(2)}. Prices may change when shops update them.</p>}
+              {lowest && <p className="basket-footnote">{t("Lowest complete basket:")} {lowest.name} at ₹{lowest.total.toFixed(2)}. {t("Prices may change when shops update them.")}</p>}
             </div>
-            <button className="clear-shopping-list" onClick={() => setItems({})}>Clear shopping list</button>
+            <button className="clear-shopping-list" onClick={() => setItems({})}>{t("Clear shopping list")}</button>
           </>
         )}
       </section>
       <footer>
         <Link className="brand footer-brand" href="/"><span className="brand-mark">S</span> Smart Deal</Link>
-        <span>Made for smarter shopping in Trichy.</span>
+        <span>{t("Made for smarter shopping in Trichy.")}</span>
         <span>© 2026 Smart Deal</span>
       </footer>
     </main>
