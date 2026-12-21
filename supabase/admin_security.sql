@@ -8,7 +8,7 @@ create table if not exists public.admin_users (
 
 alter table public.admin_users enable row level security;
 revoke all on table public.admin_users from public, anon, authenticated;
-grant select on public.admin_users to authenticated;
+grant select on table public.admin_users to authenticated;
 
 -- Safe predicate used by public-facing RLS policies and review submissions.
 create or replace function public.is_approved_shop(p_shop_id uuid)
@@ -26,7 +26,6 @@ $$;
 revoke all on function public.is_approved_shop(uuid) from public;
 grant execute on function public.is_approved_shop(uuid) to anon, authenticated;
 
-
 -- Admins can only read their own membership record.
 drop policy if exists "Admins can read their own admin record" on public.admin_users;
 create policy "Admins can read their own admin record"
@@ -41,6 +40,7 @@ alter table public.shops enable row level security;
 revoke all on table public.shops from public, anon, authenticated;
 grant insert on table public.shops to anon, authenticated;
 grant select on table public.shops to authenticated;
+grant update (status) on table public.shops to authenticated;
 
 drop policy if exists "Public can submit pending shop registrations" on public.shops;
 create policy "Public can submit pending shop registrations"
@@ -69,19 +69,37 @@ using (
   )
 );
 
--- Do not grant direct UPDATE permission to browser clients.
--- This function is the only browser-callable route for changing approval status.
+-- Shop status changes are constrained by both a column-level grant and admin-only RLS.
+drop policy if exists "Admins can approve or reject shops" on public.shops;
+create policy "Admins can approve or reject shops"
+on public.shops
+for update
+to authenticated
+using (
+  exists (
+    select 1 from public.admin_users
+    where admin_users.user_id = (select auth.uid())
+  )
+)
+with check (
+  exists (
+    select 1 from public.admin_users
+    where admin_users.user_id = (select auth.uid())
+  )
+);
+
+-- The RPC runs as the caller; the admin-only UPDATE policy above enforces authorization.
 create or replace function public.admin_review_shop(p_shop_id uuid, p_status text)
 returns void
 language plpgsql
-security definer
+security invoker
 set search_path = ''
 as $$
 begin
   if auth.uid() is null or not exists (
     select 1
     from public.admin_users
-    where user_id = auth.uid()
+    where user_id = (select auth.uid())
   ) then
     raise exception 'Not authorized';
   end if;
@@ -100,7 +118,7 @@ begin
 end;
 $$;
 
-revoke all on function public.admin_review_shop(uuid, text) from public;
+revoke all on function public.admin_review_shop(uuid, text) from public, anon, authenticated;
 grant execute on function public.admin_review_shop(uuid, text) to authenticated;
 
 -- After creating your admin user in Supabase Authentication > Users,
