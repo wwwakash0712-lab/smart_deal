@@ -16,12 +16,12 @@ language sql
 stable
 security definer
 set search_path = ''
-as $
+as $$
   select exists (
     select 1 from public.shops
     where id = p_shop_id and status = 'approved'
   );
-$;
+$$;
 revoke all on function public.is_approved_shop(uuid) from public;
 grant execute on function public.is_approved_shop(uuid) to anon, authenticated;
 
