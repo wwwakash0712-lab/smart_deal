@@ -7,6 +7,7 @@ create table if not exists public.shop_owner_notifications (
   is_read boolean not null default false,
   created_at timestamptz not null default now()
 );
+create index if not exists shop_owner_notifications_shop_id_idx on public.shop_owner_notifications(shop_id);
 
 alter table public.shop_owner_notifications enable row level security;
 revoke all on table public.shop_owner_notifications from public, anon, authenticated;
@@ -18,7 +19,7 @@ create policy "Shop owners can read their notifications"
 on public.shop_owner_notifications for select to authenticated
 using (exists (
   select 1 from public.shop_owner_users
-  where shop_owner_users.user_id = auth.uid()
+  where shop_owner_users.user_id = (select auth.uid())
     and shop_owner_users.shop_id = shop_owner_notifications.shop_id
 ));
 
@@ -27,36 +28,31 @@ create policy "Shop owners can mark their notifications read"
 on public.shop_owner_notifications for update to authenticated
 using (exists (
   select 1 from public.shop_owner_users
-  where shop_owner_users.user_id = auth.uid()
+  where shop_owner_users.user_id = (select auth.uid())
     and shop_owner_users.shop_id = shop_owner_notifications.shop_id
 ))
 with check (exists (
   select 1 from public.shop_owner_users
-  where shop_owner_users.user_id = auth.uid()
+  where shop_owner_users.user_id = (select auth.uid())
     and shop_owner_users.shop_id = shop_owner_notifications.shop_id
 ));
 
 drop policy if exists "Admins can send shop owner notifications" on public.shop_owner_notifications;
 create policy "Admins can send shop owner notifications"
 on public.shop_owner_notifications for insert to authenticated
-with check (exists (
-  select 1 from public.admin_users
-  where admin_users.user_id = auth.uid()
-) and exists (
-  select 1 from public.price_issue_reports
-  where price_issue_reports.id = shop_owner_notifications.report_id
-    and price_issue_reports.shop_id = shop_owner_notifications.shop_id
-));
+with check (
+  exists (select 1 from public.admin_users where admin_users.user_id = (select auth.uid()))
+  and exists (
+    select 1 from public.price_issue_reports
+    where price_issue_reports.id = shop_owner_notifications.report_id
+      and price_issue_reports.shop_id = shop_owner_notifications.shop_id
+  )
+);
 
-
-
--- Allow admins to view notification records so the dashboard can show
--- whether each price report has already been sent to its shop owner.
-grant select on public.shop_owner_notifications to authenticated;
 drop policy if exists "Admins can view shop owner notifications" on public.shop_owner_notifications;
 create policy "Admins can view shop owner notifications"
 on public.shop_owner_notifications for select to authenticated
 using (exists (
   select 1 from public.admin_users
-  where admin_users.user_id = auth.uid()
+  where admin_users.user_id = (select auth.uid())
 ));
