@@ -13,7 +13,7 @@ create index if not exists shop_price_history_shop_product_idx
 on public.shop_price_history(shop_id, product_name, unit, recorded_at);
 
 alter table public.shop_price_history enable row level security;
-revoke all on public.shop_price_history from anon, authenticated;
+revoke all on public.shop_price_history from public, anon, authenticated;
 grant select on public.shop_price_history to anon, authenticated;
 
 drop policy if exists "Public can read history for approved shops" on public.shop_price_history;
@@ -37,7 +37,8 @@ begin
   end if;
   return new;
 end;
-$$;
+$;
+revoke all on function public.record_shop_price_history() from public;
 
 drop trigger if exists shop_products_record_price_history on public.shop_products;
 create trigger shop_products_record_price_history
