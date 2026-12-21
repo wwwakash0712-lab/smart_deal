@@ -172,7 +172,6 @@ const translations: Record<string, string> = {
   "Shop address":"கடை முகவரி",
   "Area in Trichy":"திருச்சியில் பகுதி",
   "Products you sell":"நீங்கள் விற்கும் பொருட்கள்",
-  "Submitting...":"சமர்ப்பிக்கப்படுகிறது...",
   "Submit registration":"பதிவைச் சமர்ப்பி",
   "Your details are stored securely for review. They are not displayed publicly before approval.":"சரிபார்ப்புக்காக உங்கள் விவரங்கள் பாதுகாப்பாகச் சேமிக்கப்படும். ஒப்புதலுக்கு முன் பொதுவில் காட்டப்படாது.",
   "DISCOVER LOCAL STORES":"உள்ளூர் கடைகளைக் கண்டறியுங்கள்",
