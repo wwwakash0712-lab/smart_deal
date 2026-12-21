@@ -8,6 +8,23 @@ create table if not exists public.admin_users (
 
 alter table public.admin_users enable row level security;
 
+-- Safe predicate used by public-facing RLS policies and review submissions.
+create or replace function public.is_approved_shop(p_shop_id uuid)
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $
+  select exists (
+    select 1 from public.shops
+    where id = p_shop_id and status = 'approved'
+  );
+$;
+revoke all on function public.is_approved_shop(uuid) from public;
+grant execute on function public.is_approved_shop(uuid) to anon, authenticated;
+
+
 -- Admins can only read their own membership record.
 drop policy if exists "Admins can read their own admin record" on public.admin_users;
 create policy "Admins can read their own admin record"
@@ -17,10 +34,25 @@ to authenticated
 using (user_id = (select auth.uid()));
 
 -- Keep shop records private from anonymous visitors.
--- Anonymous visitors can submit registrations, but cannot read or modify them.
+-- Anonymous visitors can submit pending registrations only.
+alter table public.shops enable row level security;
 revoke all on table public.shops from anon, authenticated;
 grant insert on table public.shops to anon;
 grant select on table public.shops to authenticated;
+
+drop policy if exists "Public can submit pending shop registrations" on public.shops;
+create policy "Public can submit pending shop registrations"
+on public.shops
+for insert
+to anon
+with check (
+  status = 'pending'
+  and length(trim(shop_name)) between 2 and 120
+  and length(trim(owner_name)) between 2 and 120
+  and length(trim(mobile)) between 8 and 20
+  and length(trim(address)) between 5 and 250
+  and length(trim(area)) between 2 and 120
+);
 
 drop policy if exists "Admins can read shop registrations" on public.shops;
 create policy "Admins can read shop registrations"
@@ -52,7 +84,7 @@ begin
     raise exception 'Not authorized';
   end if;
 
-  if p_status not in ('approved', 'rejected') then
+  if p_status is null or p_status not in ('approved', 'rejected') then
     raise exception 'Invalid shop status';
   end if;
 
