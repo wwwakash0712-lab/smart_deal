@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 import CustomerNav from "../components/CustomerNav";
+import { useLanguage } from "../components/LanguageProvider";
 
 const TRICHY_AREAS = [
   "Allithurai", "Ariyamangalam", "Airport", "Anna Nagar", "Cantonment", "Chatram Bus Stand",
@@ -20,7 +21,7 @@ type AccountUser = {
   user_metadata?: { full_name?: string; phone?: string; area?: string };
 };
 
-export default function CustomerAccountPage() {
+export default function CustomerAccountPage() {\n  const { t } = useLanguage();
   const router = useRouter();
   const [mode, setMode] = useState<"login" | "signup">("signup");
   const [user, setUser] = useState<AccountUser | null>(null);
@@ -135,17 +136,17 @@ export default function CustomerAccountPage() {
             <>
               <div className="account-signed-in">
                 <div className="account-avatar">{(fullName.trim()[0] || user.email?.[0] || "✓").toUpperCase()}</div>
-                <h2>Customer profile</h2>
+                <h2>{t("Customer profile")}</h2>
                 <p className="account-email">{user.email}</p>
               </div>
               <form className="account-form" onSubmit={saveProfile}>
-                <label>Full name
+                <label>{t("Full name")}
                   <input name="full_name" autoComplete="name" value={fullName} onChange={e => setFullName(e.target.value)} placeholder="Enter your full name" required />
                 </label>
-                <label>Mobile number
+                <label>{t("Mobile number")}
                   <input name="phone" type="tel" autoComplete="tel" inputMode="tel" pattern="[0-9+() -]{8,18}" value={phone} onChange={e => setPhone(e.target.value)} placeholder="Enter mobile number" />
                 </label>
-                <label>Your area
+                <label>{t("Your area")}
                   <select name="area" value={TRICHY_AREAS.includes(area) ? area : area ? "Other" : ""} onChange={e => setArea(e.target.value === "Other" ? "" : e.target.value)}>
                     <option value="">Select your area</option>
                     {TRICHY_AREAS.map(item => <option key={item} value={item}>{item}</option>)}
@@ -165,8 +166,8 @@ export default function CustomerAccountPage() {
           ) : (
             <>
               <div className="account-tabs">
-                <button type="button" className={mode === "signup" ? "active" : ""} onClick={() => { setMode("signup"); setError(""); setNotice(""); }}>Sign up</button>
-                <button type="button" className={mode === "login" ? "active" : ""} onClick={() => { setMode("login"); setError(""); setNotice(""); }}>Log in</button>
+                <button type="button" className={mode === "signup" ? "active" : ""} onClick={() => { setMode("signup"); setError(""); setNotice(""); }}>{t("Sign up")}</button>
+                <button type="button" className={mode === "login" ? "active" : ""} onClick={() => { setMode("login"); setError(""); setNotice(""); }}>{t("Log in")}</button>
               </div>
               <form className="account-form" onSubmit={handleSubmit}>
                 {mode === "signup" && <>
@@ -185,10 +186,10 @@ export default function CustomerAccountPage() {
                   {!TRICHY_AREAS.includes(area) && <input name="custom_area" autoComplete="address-level2" value={area} onChange={e => setArea(e.target.value)} placeholder="Type your area / locality" />}
                   </label>
                 </>}
-                <label>Email address
+                <label>{t("Email address")}
                   <input type="email" name="email" autoComplete="email" value={email} onChange={e => setEmail(e.target.value)} required />
                 </label>
-                <label>Password
+                <label>{t("Password")}
                   <input type="password" name="password" autoComplete={mode === "signup" ? "new-password" : "current-password"} minLength={6} value={password} onChange={e => setPassword(e.target.value)} required />
                 </label>
                 {mode === "signup" && <p className="account-hint">Your name, mobile number and area will be saved in your Smart Deal profile. Use at least 6 characters for your password.</p>}
