@@ -87,19 +87,19 @@ export default function ShopsPage() {
       <CustomerNav />
       <section className="page-shell">
         <div className="page-heading">
-          <span className="eyebrow">DISCOVER LOCAL STORES</span>
-          <h1>Find approved shops</h1>
-          <p>Choose a shop to see its products, prices, ratings and directions.</p>
+          <span className="eyebrow">{t("DISCOVER LOCAL STORES")}</span>
+          <h1>{t("Find approved shops")}</h1>
+          <p>{t("Choose a shop to see its products, prices, ratings and directions.")}</p>
         </div>
         <div className="page-filters">
-          <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search shop, product or area..." aria-label="Search shops" />
+          <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder={t("Search shop, product or area...")} aria-label={t("Search shops")} />
           <select value={area} onChange={(event) => setArea(event.target.value)}>{areas.map((item) => <option key={item}>{item}</option>)}</select>
-          <select value={sort} onChange={(event) => setSort(event.target.value)} aria-label="Sort shops"><option value="name">Shop name: A–Z</option><option value="prices">Most published prices</option><option value="area">Area: A–Z</option></select>
+          <select value={sort} onChange={(event) => setSort(event.target.value)} aria-label={t("Sort shops")}><option value="name">{t("Shop name: A–Z")}</option><option value="prices">{t("Most published prices")}</option><option value="area">{t("Area: A–Z")}</option></select>
         </div>
         {loading ? (
-          <p className="shops-status">Loading approved shops...</p>
+          <p className="shops-status">{t("Loading approved shops...")}</p>
         ) : filtered.length === 0 ? (
-          <p className="shops-status">No matching approved shops found.</p>
+          <p className="shops-status">{t("No matching approved shops found.")}</p>
         ) : (
           <div className="approved-shop-grid">
             {filtered.map((shop) => {
@@ -108,12 +108,12 @@ export default function ShopsPage() {
                 <article className="approved-shop-card" key={shop.id}>
                   <div className="approved-shop-icon">🏪</div>
                   <div className="approved-shop-copy">
-                    <span className="approved-label">✓ APPROVED SHOP</span>
+                    <span className="approved-label">✓ {t("APPROVED SHOP")}</span>
                     <h3>{shop.shop_name}</h3>
                     <p className="approved-shop-area">{shop.area}, Tiruchirappalli</p>
-                    <p className="approved-shop-products"><strong>Products:</strong> {shop.products || "Details not provided"}</p>
-                    <p className="shop-product-count">{count} published price {count === 1 ? "entry" : "entries"}</p>
-                    <Link className="primary-button shop-open-button" href={"/shops/" + shop.id}>View shop details →</Link>
+                    <p className="approved-shop-products"><strong>{t("Products:")}</strong> {shop.products || t("Details not provided")}</p>
+                    <p className="shop-product-count">{count} {t("published price")} {count === 1 ? t("entry") : t("entries")}</p>
+                    <Link className="primary-button shop-open-button" href={"/shops/" + shop.id}>{t("View shop details →")}</Link>
                   </div>
                 </article>
               );
@@ -123,7 +123,7 @@ export default function ShopsPage() {
       </section>
       <footer>
         <Link className="brand footer-brand" href="/"><span className="brand-mark">S</span> Smart Deal</Link>
-        <span>Made for smarter shopping in Trichy.</span>
+        <span>{t("Made for smarter shopping in Trichy.")}</span>
         <span>© 2026 Smart Deal</span>
       </footer>
     </main>
