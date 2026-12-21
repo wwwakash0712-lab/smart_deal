@@ -52,12 +52,23 @@ export default function ComparePage() {
         .select("id,shop_id,product_name,category,unit,price,stock_status,updated_at,shop_name,area")
         .in("shop_id", Array.from(shops.keys())).order("product_name");
       if (active) {
-        setPrices((data ?? []).map((p) => ({
+        const loadedPrices = (data ?? []).map((p) => ({
           ...p,
           shop_name: shops.get(p.shop_id)?.shop_name ?? p.shop_name,
           area: shops.get(p.shop_id)?.area ?? p.area,
           stock_status: p.stock_status ?? "in_stock",
-        })) as Price[]);
+        })) as Price[];
+        setPrices(loadedPrices);
+
+        // Honour category links from the home page, matching database labels
+        // without depending on capitalization or display punctuation.
+        const requestedCategory = new URLSearchParams(window.location.search).get("category")?.trim();
+        if (requestedCategory) {
+          const match = loadedPrices.find(
+            (price) => price.category?.trim().toLocaleLowerCase() === requestedCategory.toLocaleLowerCase()
+          );
+          if (match) setCategory(match.category);
+        }
         setLoading(false);
       }
     })();
