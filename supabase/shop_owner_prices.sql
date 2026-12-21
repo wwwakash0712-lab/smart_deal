@@ -8,6 +8,7 @@ create table if not exists public.shop_owner_users (
 );
 
 alter table public.shop_owner_users enable row level security;
+revoke all on table public.shop_owner_users from public, anon, authenticated;
 
 grant select on table public.shop_owner_users to authenticated;
 
@@ -48,7 +49,7 @@ on public.shop_products(shop_id);
 
 alter table public.shop_products enable row level security;
 
-revoke all on table public.shop_products from anon, authenticated;
+revoke all on table public.shop_products from public, anon, authenticated;
 grant select on table public.shop_products to anon, authenticated;
 grant insert, update, delete on table public.shop_products to authenticated;
 
