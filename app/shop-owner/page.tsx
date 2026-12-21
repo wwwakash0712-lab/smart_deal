@@ -66,7 +66,7 @@ export default function ShopOwnerDashboard() {
       .order("created_at", { ascending: false });
     if (!notificationError) setNotifications((notificationData ?? []) as OwnerNotification[]);
     setLoading(false);
-  }, [router]);
+  }, [router, t]);
 
   useEffect(() => { loadData(); }, [loadData]);
 
@@ -168,7 +168,7 @@ export default function ShopOwnerDashboard() {
   }
 
   async function deletePrice(id: string) {
-    if (!window.confirm("Delete this product price?")) return;
+    if (!window.confirm(t("Delete this product price?"))) return;
     setError(""); setNotice("");
     const { error: deleteError } = await supabase.from("shop_products").delete().eq("id", id);
     if (deleteError) setError(deleteError.message);
