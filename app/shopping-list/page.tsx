@@ -21,7 +21,8 @@ function readLocalList(): ItemMap {
   }
 }
 
-export default function ShoppingListPage() {\n  const { t } = useLanguage();
+export default function ShoppingListPage() {
+  const { t } = useLanguage();
   const [items, setItems] = useState<ItemMap>({});
   const [prices, setPrices] = useState<Price[]>([]);
   const [ready, setReady] = useState(false);
