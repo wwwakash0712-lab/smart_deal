@@ -5,8 +5,10 @@ import type { FormEvent } from "react";
 import Link from "next/link";
 import { supabase } from "@/lib/supabase";
 import CustomerNav from "../../components/CustomerNav";
+import { useLanguage } from "../../components/LanguageProvider";
 
 export default function ForgotPasswordPage() {
+  const { t } = useLanguage();
   const [email, setEmail] = useState("");
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState("");
@@ -32,20 +34,20 @@ export default function ForgotPasswordPage() {
       <CustomerNav />
       <section className="page-shell account-shell">
         <div className="page-heading">
-          <span className="eyebrow">ACCOUNT RECOVERY</span>
-          <h1>Reset your password</h1>
-          <p>Enter the email address linked to your Smart Deal account.</p>
+          <span className="eyebrow">{t("ACCOUNT RECOVERY")}</span>
+          <h1>{t("Reset your password")}</h1>
+          <p>{t("Enter the email address linked to your Smart Deal account.")}</p>
         </div>
         <div className="account-card">
           <form className="account-form" onSubmit={submit}>
-            <label>Email address
+            <label>{t("Email address")}
               <input type="email" autoComplete="email" value={email} onChange={event => setEmail(event.target.value)} required />
             </label>
             {error && <p className="admin-error" role="alert">{error}</p>}
             {notice && <p className="admin-success" role="status">{notice}</p>}
-            <button className="primary-button" type="submit" disabled={busy}>{busy ? "Sending..." : "Send reset link"}</button>
+            <button className="primary-button" type="submit" disabled={busy}>{busy ? t("Sending...") : t("Send reset link")}</button>
           </form>
-          <p className="account-switch"><Link href="/account">Back to account login</Link></p>
+          <p className="account-switch"><Link href="/account">{t("Back to account login")}</Link></p>
         </div>
       </section>
     </main>
