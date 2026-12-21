@@ -22,12 +22,9 @@ const translations: Record<string, string> = {
   "Save profile":"சுயவிவரத்தைச் சேமி","Log out":"வெளியேறு","Sign up":"புதிய கணக்கு","Log in":"உள்நுழை",
   "Email address":"மின்னஞ்சல் முகவரி","Password":"கடவுச்சொல்","Create account":"கணக்கை உருவாக்கு",
   "Shop owner login":"கடை உரிமையாளர் உள்நுழைவு","Register your shop":"உங்கள் கடையைப் பதிவு செய்யுங்கள்",
-    "Find approved local shops":"அங்கீகரிக்கப்பட்ட உள்ளூர் கடைகள்",
-  "Your shopping list":"உங்கள் ஷாப்பிங் பட்டியல்",
   "Save your everyday essentials and compare the total basket price across shops.":"அன்றாடத் தேவைகளைச் சேமித்து கடைகளின் மொத்த விலையை ஒப்பிடுங்கள்.",
   "SHOP OWNER PORTAL":"கடை உரிமையாளர் பகுதி",
   "SHOP PARTNER PORTAL":"கடை கூட்டாளர் பகுதி",
-  "Shop owner login":"கடை உரிமையாளர் உள்நுழைவு",
   "Sign in to add and update prices for your approved shop.":"உங்கள் அங்கீகரிக்கப்பட்ட கடையின் விலைகளைச் சேர்க்கவும் புதுப்பிக்கவும் உள்நுழையுங்கள்.",
   "Login failed. Check your email and password, or ask Smart Deal admin to create your owner account.":"உள்நுழைவு தோல்வியடைந்தது. மின்னஞ்சல், கடவுச்சொல்லைச் சரிபார்க்கவும் அல்லது நிர்வாகியைத் தொடர்புகொள்ளவும்.",
   "Owner accounts are created by Smart Deal admin after shop verification.":"கடை சரிபார்ப்புக்குப் பிறகு Smart Deal நிர்வாகி உரிமையாளர் கணக்கை உருவாக்குவார்.",
@@ -151,9 +148,7 @@ const translations: Record<string, string> = {
   "Update profile":"சுயவிவரத்தைப் புதுப்பி",
   "Forgot password?":"கடவுச்சொல் மறந்துவிட்டதா?",
   "Compare the same product and pack size across approved Trichy shops.":"திருச்சியில் அங்கீகரிக்கப்பட்ட கடைகளில் ஒரே பொருளின் விலையை ஒப்பிடுங்கள்.",
-  "Loading shop prices...":"கடை விலைகள் ஏற்றப்படுகின்றன...",
   "No matching prices found.":"பொருத்தமான விலைகள் இல்லை.",
-  "Lowest available price":"குறைந்த விலை",
   "Biggest price difference":"அதிக விலை வித்தியாசம்",
   "Tamil":"தமிழ்","English":"ஆங்கிலம்"
 };
