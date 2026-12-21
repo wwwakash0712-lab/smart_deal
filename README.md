@@ -39,12 +39,12 @@ Open http://localhost:3000.
 
 ## Environment variables
 
-Set these in local `.env.local` and in the Vercel project's Environment Variables:
+Set these in local `.env.local` and in the Vercel project's Environment Variables for Production and Preview:
 
 - `NEXT_PUBLIC_SUPABASE_URL`
 - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
 
-Use the Supabase project's **publishable/anon key only** in this browser app. Never put a service-role key or database password in a `NEXT_PUBLIC_*` variable or commit secrets to Git.
+After changing either value in Vercel, trigger a new deployment so the running build receives the updated configuration. Use the Supabase project's **publishable/anon key only** in this browser app. Never put a service-role key or database password in a `NEXT_PUBLIC_*` variable or commit secrets to Git.
 
 ## Supabase setup
 
