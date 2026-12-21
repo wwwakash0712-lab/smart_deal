@@ -45,7 +45,7 @@ grant select (latitude, longitude) on public.shops to anon, authenticated;
 
 -- Public view exposes coordinates only for approved shops.
 create or replace view public.approved_shops
-with (security_invoker = true)
+with (security_invoker = false)
 as
 select id, shop_name, area, products, created_at, latitude, longitude
 from public.shops
