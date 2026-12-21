@@ -190,6 +190,13 @@ export default function ShopOwnerDashboard() {
         {error && <p className="admin-error" role="alert">{error}</p>}
         {notice && <p className="admin-success" role="status">{notice}</p>}
         {shop && <>
+          <section className="owner-overview" aria-label="Shop price overview">
+            <article><span>PRODUCTS LISTED</span><strong>{products.length}</strong><small>Published in your shop</small></article>
+            <article><span>IN STOCK</span><strong>{products.filter((item) => (item.stock_status ?? "in_stock") === "in_stock").length}</strong><small>Available to customers</small></article>
+            <article><span>LOW STOCK</span><strong>{products.filter((item) => item.stock_status === "low_stock").length}</strong><small>Almost running out</small></article>
+            <article><span>OUT OF STOCK</span><strong>{products.filter((item) => item.stock_status === "out_of_stock").length}</strong><small>Not currently available</small></article>
+          </section>
+          <div className="owner-visibility-note"><span>✓</span><p><strong>Your published prices are customer-visible.</strong> Prices from approved shops appear in Smart Deal's Compare Prices and shop detail pages after saving.</p><Link href="/compare">View customer app ↗</Link></div>
           <div className="owner-panel">
             <h2>Price correction requests</h2>
             {notifications.length === 0 ? (
