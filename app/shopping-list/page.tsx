@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { supabase } from "@/lib/supabase";
 import CustomerNav from "../components/CustomerNav";
+import { useLanguage } from "../components/LanguageProvider";
 
 type Price = { shop_id: string; product_name: string; unit: string; price: number; stock_status: string | null; updated_at: string | null; shop_name: string; area: string };
 type Item = { name: string; unit: string; quantity: number };
@@ -20,7 +21,7 @@ function readLocalList(): ItemMap {
   }
 }
 
-export default function ShoppingListPage() {
+export default function ShoppingListPage() {\n  const { t } = useLanguage();
   const [items, setItems] = useState<ItemMap>({});
   const [prices, setPrices] = useState<Price[]>([]);
   const [ready, setReady] = useState(false);
@@ -153,7 +154,7 @@ export default function ShoppingListPage() {
         ) : entries.length === 0 ? (
           <div className="empty-page">
             <div className="empty-icon">🛒</div>
-            <h2>Your shopping list is empty</h2>
+            <h2>{t("Your shopping list")} is empty</h2>
             <p>Add products from price comparison to build your basket.</p>
             <Link className="primary-button" href="/compare">Browse prices →</Link>
           </div>
