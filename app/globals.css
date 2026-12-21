@@ -686,3 +686,52 @@ button:focus-visible,a:focus-visible{outline:3px solid #176b4a66;outline-offset:
 .premium-all-shops span{font-size:16px}
 @media(max-width:1000px){.premium-live-shops{width:calc(100% - 48px)}.premium-live-shop-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.premium-live-shops{width:calc(100% - 36px);margin:66px auto 0}.premium-live-shop-grid{grid-template-columns:1fr;gap:11px;margin-top:22px}.premium-live-shop{padding:20px}.premium-shop-state{align-items:flex-start;flex-wrap:wrap;padding:18px}.premium-shop-state>div{flex:1 1 calc(100% - 55px)}.premium-shop-state>a{margin-left:43px}}
+
+
+/* Premium shop-owner workspace */
+.admin-page:has(.owner-content){min-height:100vh;background:radial-gradient(circle at 8% 12%,#eaf3e8 0,transparent 28%),#f7faf6;padding:0 24px 60px}
+.admin-page:has(.owner-content) .admin-header{max-width:1180px;margin:0 auto;height:82px}
+.owner-content{max-width:1120px;margin:34px auto 0;padding:0 0 30px}
+.owner-content>.eyebrow{display:inline-flex;padding:8px 12px;border:1px solid #dce9dd;border-radius:30px;background:#f1f7ef;color:#387650;font-size:10px;font-weight:800;letter-spacing:1.4px}
+.owner-content>h1{font-size:clamp(32px,4vw,44px);letter-spacing:-1.7px;margin:15px 0 7px}
+.owner-content>.admin-subtitle{font-size:13px;color:#748078;margin:0 0 25px}
+.owner-content>.admin-error,.owner-content>.admin-success{padding:12px 15px;border-radius:10px;background:#fff;margin:12px 0}
+.owner-panel{margin-top:18px;padding:25px;border-radius:18px;border-color:#e3ebe1;box-shadow:0 8px 28px #203b2406}
+.owner-panel h2,.owner-list-heading h2{font-size:20px;letter-spacing:-.5px}
+.owner-panel>p{font-size:12px;color:#748078;line-height:1.65}
+.owner-price-form{gap:17px}
+.owner-price-form label{gap:8px;font-size:11px;color:#46564b}
+.owner-price-form input,.owner-price-form select{min-height:48px;border-radius:10px;padding:0 13px;font-size:13px;background:#fcfdfb}
+.owner-price-form input:focus,.owner-price-form select:focus{outline:3px solid #176b4a18;border-color:#176b4a}
+.owner-form-actions .primary-button,.owner-panel>.primary-button{min-height:46px;padding:0 18px;border-radius:9px}
+.owner-manual-location{margin-top:22px;padding-top:19px;border-top:1px solid #edf1eb}
+.owner-manual-location h3{font:800 14px Manrope,sans-serif;margin:0 0 5px}
+.owner-manual-location>p{font-size:11px;color:#78847b;line-height:1.6}
+.owner-list-heading{margin:35px 0 15px}
+.owner-list-heading span{padding:7px 10px;border-radius:20px;background:#edf5eb;color:#28734c;font-weight:800}
+.owner-product-list{gap:11px}
+.owner-product-row{padding:18px 20px;border-radius:13px;border-color:#e5ebe2}
+.owner-product-row>div:first-child{min-width:0}
+.owner-product-row>div:first-child>strong{font-size:14px}
+.owner-product-row p{font-size:11px;line-height:1.5}
+.owner-product-actions{flex:0 0 auto}
+.owner-product-actions>strong{font-size:18px;color:#176b4a}
+.owner-product-actions button{min-height:35px;padding:0 11px;border-radius:8px}
+.owner-product-actions button:hover{border-color:#a9c9ae;background:#f5faf4}
+.owner-product-actions .delete-price{color:#a52b2b}
+.shop-location-status{padding:11px 13px;border-radius:9px;background:#f2f7f0;color:#376348;font-size:11px}
+.admin-empty{padding:28px;border:1px dashed #cbdcc9;border-radius:13px;background:#fff;color:#77847a;font-size:13px;text-align:center}
+@media(max-width:760px){
+ .admin-page:has(.owner-content){padding:0 14px 38px}
+ .admin-page:has(.owner-content) .admin-header{height:68px}
+ .owner-content{margin-top:23px}
+ .owner-content>h1{font-size:34px}
+ .owner-panel{padding:19px;margin-top:13px;border-radius:14px}
+ .owner-panel h2{font-size:18px}
+ .owner-price-form{grid-template-columns:1fr;gap:13px}
+ .owner-product-row{flex-direction:column;gap:13px;padding:16px}
+ .owner-product-actions{width:100%;justify-content:flex-start;gap:8px}
+ .owner-product-actions>strong{margin-right:auto}
+ .owner-product-actions button{min-height:38px}
+ .owner-list-heading{margin-top:27px}
+}
