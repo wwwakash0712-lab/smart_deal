@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { supabase } from "@/lib/supabase";
+import { useLanguage } from "../components/LanguageProvider";
 
 type Product = { id: string; product_name: string; category: string; unit: string; price: number; stock_status: "in_stock" | "low_stock" | "out_of_stock"; updated_at: string };
 type OwnerNotification = { id: string; message: string; is_read: boolean; created_at: string };
@@ -11,6 +12,7 @@ type Shop = { id: string; shop_name: string; area: string };
 
 export default function ShopOwnerDashboard() {
   const router = useRouter();
+  const { language, toggle, t } = useLanguage();
   const [shop, setShop] = useState<Shop | null>(null);
   const [products, setProducts] = useState<Product[]>([]);
   const [notifications, setNotifications] = useState<OwnerNotification[]>([]);
@@ -182,10 +184,10 @@ export default function ShopOwnerDashboard() {
 
   return (
     <main className="admin-page">
-      <header className="admin-header"><Link className="brand" href="/"><span className="brand-mark">S</span> Smart Deal</Link><button className="outline-button" onClick={signOut}>Sign out</button></header>
+      <header className="admin-header"><Link className="brand" href="/"><span className="brand-mark">S</span> Smart Deal</Link><div className="owner-header-actions"><button type="button" className="outline-button language-toggle" onClick={toggle}>{language === "en" ? "தமிழ்" : "English"}</button><button className="outline-button" onClick={signOut}>{t("Sign out")}</button></div></header>
       <section className="owner-content">
-        <span className="eyebrow">SHOP OWNER PORTAL</span>
-        <h1>{shop?.shop_name ?? "Your shop"}</h1>
+        <span className="eyebrow">{t("SHOP OWNER PORTAL")}</span>
+        <h1>{shop?.shop_name ?? t("Your shop")}</h1>
         {shop && <p className="admin-subtitle">{shop.area}, Tiruchirappalli · Manage your product prices</p>}
         {error && <p className="admin-error" role="alert">{error}</p>}
         {notice && <p className="admin-success" role="status">{notice}</p>}
@@ -203,7 +205,7 @@ export default function ShopOwnerDashboard() {
               <p>No correction requests from Smart Deal admin.</p>
             ) : notifications.map((item) => (
               <article className="admin-shop-card" key={item.id}>
-                <div className="admin-shop-top"><strong>{item.is_read ? "Read" : "New request"}</strong><span>{new Date(item.created_at).toLocaleString("en-IN")}</span></div>
+                <div className="admin-shop-top"><strong>{item.is_read ? t("Read") : t("New request")}</strong><span>{new Date(item.created_at).toLocaleString("en-IN")}</span></div>
                 <p>{item.message}</p>
                 {!item.is_read && <button className="primary-button" type="button" onClick={() => markNotificationRead(item.id)}>Mark as read</button>}
               </article>
@@ -213,7 +215,7 @@ export default function ShopOwnerDashboard() {
             <h2>Shop location</h2>
             <p>Stand inside or near your shop, then allow GPS permission to save its location for nearby customers.</p>
             <button className="primary-button" type="button" onClick={saveShopLocation} disabled={locationBusy}>
-              {locationBusy ? "Getting location..." : "Save my shop GPS location"}
+              {locationBusy ? t("Getting location...") : t("Save my shop GPS location")}
             </button>
             <div className="owner-manual-location">
               <h3>Or enter shop coordinates manually</h3>
@@ -223,26 +225,26 @@ export default function ShopOwnerDashboard() {
                 <label>Longitude<input type="number" step="any" value={manualLongitude} onChange={event => setManualLongitude(event.target.value)} placeholder="e.g. 78.7047" /></label>
               </div>
               <button className="primary-button" type="button" onClick={saveManualShopLocation} disabled={locationBusy}>
-                {locationBusy ? "Saving location..." : "Save manual location"}
+                {locationBusy ? t("Saving location...") : t("Save manual location")}
               </button>
             </div>
             {locationNotice && <p className="shop-location-status" role="status">{locationNotice}</p>}
           </div>
           <div className="owner-panel">
-            <h2>{editingId ? "Update product price" : "Add a product price"}</h2>
+            <h2>{editingId ? t("Update product price") : t("Add a product price")}</h2>
             <form className="owner-price-form" onSubmit={savePrice}>
               <label>Product name<input value={name} onChange={e => setName(e.target.value)} placeholder="e.g. Ponni rice" required /></label>
               <label>Category<select value={category} onChange={e => setCategory(e.target.value)}><option>Groceries</option><option>Rice</option><option>Cooking Oil</option><option>Dal and Pulses</option><option>Vegetables</option><option>Fruits</option><option>Home Needs</option><option>Other</option></select></label>
               <label>Unit / quantity<input value={unit} onChange={e => setUnit(e.target.value)} placeholder="e.g. 1 kg, 1 litre, 500 g" required /></label>
               <label>Price (₹)<input type="number" min="0.01" step="0.01" value={price} onChange={e => setPrice(e.target.value)} placeholder="e.g. 75" required /></label>
               <label>Stock availability<select value={stockStatus} onChange={e => setStockStatus(e.target.value as "in_stock" | "low_stock" | "out_of_stock")}><option value="in_stock">In stock</option><option value="low_stock">Low stock</option><option value="out_of_stock">Out of stock</option></select></label>
-              <div className="owner-form-actions"><button className="primary-button" type="submit" disabled={busy}>{busy ? "Saving..." : editingId ? "Save changes" : "Add price"}</button>{editingId && <button className="admin-reject" type="button" onClick={resetForm}>Cancel</button>}</div>
+              <div className="owner-form-actions"><button className="primary-button" type="submit" disabled={busy}>{busy ? t("Saving...") : editingId ? t("Save changes") : t("Add price")}</button>{editingId && <button className="admin-reject" type="button" onClick={resetForm}>Cancel</button>}</div>
             </form>
           </div>
           <div className="owner-list-heading"><h2>Your listed prices</h2><span>{products.length} products</span></div>
           {products.length === 0 ? <div className="admin-empty">No prices added yet. Add your first product above.</div> : <div className="owner-product-list">
             {products.map(product => <article className="owner-product-row" key={product.id}>
-              <div><strong>{product.product_name}</strong><p>{product.category} · {product.unit} · Updated {new Date(product.updated_at).toLocaleDateString("en-IN")}</p><small className={"stock-status " + (product.stock_status ?? "in_stock")}>{product.stock_status === "out_of_stock" ? "Out of stock" : product.stock_status === "low_stock" ? "Low stock" : "In stock"}</small></div>
+              <div><strong>{product.product_name}</strong><p>{product.category} · {product.unit} · Updated {new Date(product.updated_at).toLocaleDateString("en-IN")}</p><small className={"stock-status " + (product.stock_status ?? "in_stock")}>{product.stock_status === "out_of_stock" ? t("Out of stock") : product.stock_status === "low_stock" ? t("Low stock") : t("In stock")}</small></div>
               <div className="owner-product-actions"><strong>₹{Number(product.price).toFixed(2)}</strong><button onClick={() => startEdit(product)}>Edit</button><button className="delete-price" onClick={() => deletePrice(product.id)}>Delete</button></div>
             </article>)}
           </div>}
