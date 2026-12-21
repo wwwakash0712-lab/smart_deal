@@ -5,11 +5,11 @@ drop policy if exists "Public can read approved shops" on public.shops;
 create policy "Public can read approved shops"
 on public.shops
 for select
-to anon
+to anon, authenticated
 using (status = 'approved');
 
--- A narrow SECURITY DEFINER predicate lets authenticated customers verify
--- public shop approval without granting them access to private shops columns.
+-- A narrow SECURITY DEFINER predicate lets customers verify shop approval
+-- without granting access to private shop-registration columns.
 create or replace function public.is_approved_shop(p_shop_id uuid)
 returns boolean
 language sql
@@ -29,12 +29,11 @@ grant select (id, shop_name, area, products, created_at, status)
 on public.shops to anon;
 
 create or replace view public.approved_shops
-with (security_invoker = false)
+with (security_invoker = true)
 as
 select id, shop_name, area, products, created_at
 from public.shops
 where status = 'approved';
 
--- The view exposes only the public projection above; its owner reads the base table.
-revoke all on public.approved_shops from public;
+revoke all on public.approved_shops from public, anon, authenticated;
 grant select on public.approved_shops to anon, authenticated;
