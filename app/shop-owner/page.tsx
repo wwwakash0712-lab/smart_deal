@@ -180,7 +180,7 @@ export default function ShopOwnerDashboard() {
     router.replace("/shop-owner/login");
   }
 
-  if (loading) return <main className="admin-page"><div className="admin-card"><p>Loading your shop...</p></div></main>;
+  if (loading) return <main className="admin-page"><div className="admin-card"><p>{t("Loading your shop...")}</p></div></main>;
 
   return (
     <main className="admin-page">
@@ -188,41 +188,41 @@ export default function ShopOwnerDashboard() {
       <section className="owner-content">
         <span className="eyebrow">{t("SHOP OWNER PORTAL")}</span>
         <h1>{shop?.shop_name ?? t("Your shop")}</h1>
-        {shop && <p className="admin-subtitle">{shop.area}, Tiruchirappalli · Manage your product prices</p>}
+        {shop && <p className="admin-subtitle">{shop.area}, Tiruchirappalli · {t("Manage your product prices")}</p>}
         {error && <p className="admin-error" role="alert">{error}</p>}
         {notice && <p className="admin-success" role="status">{notice}</p>}
         {shop && <>
           <section className="owner-overview" aria-label="Shop price overview">
-            <article><span>PRODUCTS LISTED</span><strong>{products.length}</strong><small>Published in your shop</small></article>
-            <article><span>IN STOCK</span><strong>{products.filter((item) => (item.stock_status ?? "in_stock") === "in_stock").length}</strong><small>Available to customers</small></article>
-            <article><span>LOW STOCK</span><strong>{products.filter((item) => item.stock_status === "low_stock").length}</strong><small>Almost running out</small></article>
-            <article><span>OUT OF STOCK</span><strong>{products.filter((item) => item.stock_status === "out_of_stock").length}</strong><small>Not currently available</small></article>
+            <article><span>{t("PRODUCTS LISTED")}</span><strong>{products.length}</strong><small>{t("Published in your shop")}</small></article>
+            <article><span>{t("IN STOCK")}</span><strong>{products.filter((item) => (item.stock_status ?? "in_stock") === "in_stock").length}</strong><small>{t("Available to customers")}</small></article>
+            <article><span>{t("LOW STOCK")}</span><strong>{products.filter((item) => item.stock_status === "low_stock").length}</strong><small>{t("Almost running out")}</small></article>
+            <article><span>{t("OUT OF STOCK")}</span><strong>{products.filter((item) => item.stock_status === "out_of_stock").length}</strong><small>{t("Not currently available")}</small></article>
           </section>
-          <div className="owner-visibility-note"><span>✓</span><p><strong>Your published prices are customer-visible.</strong> Prices from approved shops appear in Smart Deal's Compare Prices and shop detail pages after saving.</p><Link href="/compare">View customer app ↗</Link></div>
+          <div className="owner-visibility-note"><span>✓</span><p><strong>{t("Your published prices are customer-visible.")}</strong> Prices from approved shops appear in Smart Deal's Compare Prices and shop detail pages after saving.</p><Link href="/compare">{t("View customer app ↗")}</Link></div>
           <div className="owner-panel">
-            <h2>Price correction requests</h2>
+            <h2>{t("Price correction requests")}</h2>
             {notifications.length === 0 ? (
-              <p>No correction requests from Smart Deal admin.</p>
+              <p>{t("No correction requests from Smart Deal admin.")}</p>
             ) : notifications.map((item) => (
               <article className="admin-shop-card" key={item.id}>
                 <div className="admin-shop-top"><strong>{item.is_read ? t("Read") : t("New request")}</strong><span>{new Date(item.created_at).toLocaleString("en-IN")}</span></div>
                 <p>{item.message}</p>
-                {!item.is_read && <button className="primary-button" type="button" onClick={() => markNotificationRead(item.id)}>Mark as read</button>}
+                {!item.is_read && <button className="primary-button" type="button" onClick={() => markNotificationRead(item.id)}>{t("Mark as read")}</button>}
               </article>
             ))}
           </div>
           <div className="owner-panel owner-location-panel">
-            <h2>Shop location</h2>
-            <p>Stand inside or near your shop, then allow GPS permission to save its location for nearby customers.</p>
+            <h2>{t("Shop location")}</h2>
+            <p>{t("Stand inside or near your shop, then allow GPS permission to save its location for nearby customers.")}</p>
             <button className="primary-button" type="button" onClick={saveShopLocation} disabled={locationBusy}>
               {locationBusy ? t("Getting location...") : t("Save my shop GPS location")}
             </button>
             <div className="owner-manual-location">
-              <h3>Or enter shop coordinates manually</h3>
-              <p>Paste the latitude and longitude from your shop's Google Maps location.</p>
+              <h3>{t("Or enter shop coordinates manually")}</h3>
+              <p>{t("Paste the latitude and longitude from your shop's Google Maps location.")}</p>
               <div className="owner-price-form">
-                <label>Latitude<input type="number" step="any" value={manualLatitude} onChange={event => setManualLatitude(event.target.value)} placeholder="e.g. 10.7905" /></label>
-                <label>Longitude<input type="number" step="any" value={manualLongitude} onChange={event => setManualLongitude(event.target.value)} placeholder="e.g. 78.7047" /></label>
+                <label>{t("Latitude")}<input type="number" step="any" value={manualLatitude} onChange={event => setManualLatitude(event.target.value)} placeholder="e.g. 10.7905" /></label>
+                <label>{t("Longitude")}<input type="number" step="any" value={manualLongitude} onChange={event => setManualLongitude(event.target.value)} placeholder="e.g. 78.7047" /></label>
               </div>
               <button className="primary-button" type="button" onClick={saveManualShopLocation} disabled={locationBusy}>
                 {locationBusy ? t("Saving location...") : t("Save manual location")}
@@ -233,19 +233,19 @@ export default function ShopOwnerDashboard() {
           <div className="owner-panel">
             <h2>{editingId ? t("Update product price") : t("Add a product price")}</h2>
             <form className="owner-price-form" onSubmit={savePrice}>
-              <label>Product name<input value={name} onChange={e => setName(e.target.value)} placeholder="e.g. Ponni rice" required /></label>
-              <label>Category<select value={category} onChange={e => setCategory(e.target.value)}><option>Groceries</option><option>Rice</option><option>Cooking Oil</option><option>Dal and Pulses</option><option>Vegetables</option><option>Fruits</option><option>Home Needs</option><option>Other</option></select></label>
-              <label>Unit / quantity<input value={unit} onChange={e => setUnit(e.target.value)} placeholder="e.g. 1 kg, 1 litre, 500 g" required /></label>
-              <label>Price (₹)<input type="number" min="0.01" step="0.01" value={price} onChange={e => setPrice(e.target.value)} placeholder="e.g. 75" required /></label>
-              <label>Stock availability<select value={stockStatus} onChange={e => setStockStatus(e.target.value as "in_stock" | "low_stock" | "out_of_stock")}><option value="in_stock">In stock</option><option value="low_stock">Low stock</option><option value="out_of_stock">Out of stock</option></select></label>
-              <div className="owner-form-actions"><button className="primary-button" type="submit" disabled={busy}>{busy ? t("Saving...") : editingId ? t("Save changes") : t("Add price")}</button>{editingId && <button className="admin-reject" type="button" onClick={resetForm}>Cancel</button>}</div>
+              <label>{t("Product name")}<input value={name} onChange={e => setName(e.target.value)} placeholder="e.g. Ponni rice" required /></label>
+              <label>{t("Category")}<select value={category} onChange={e => setCategory(e.target.value)}><option>Groceries</option><option>Rice</option><option>Cooking Oil</option><option>Dal and Pulses</option><option>Vegetables</option><option>Fruits</option><option>Home Needs</option><option>Other</option></select></label>
+              <label>{t("Unit / quantity")}<input value={unit} onChange={e => setUnit(e.target.value)} placeholder="e.g. 1 kg, 1 litre, 500 g" required /></label>
+              <label>{t("Price (₹)")}<input type="number" min="0.01" step="0.01" value={price} onChange={e => setPrice(e.target.value)} placeholder="e.g. 75" required /></label>
+              <label>{t("Stock availability")}<select value={stockStatus} onChange={e => setStockStatus(e.target.value as "in_stock" | "low_stock" | "out_of_stock")}><option value="in_stock">{t("In stock")}</option><option value="low_stock">{t("Low stock")}</option><option value="out_of_stock">{t("Out of stock")}</option></select></label>
+              <div className="owner-form-actions"><button className="primary-button" type="submit" disabled={busy}>{busy ? t("Saving...") : editingId ? t("Save changes") : t("Add price")}</button>{editingId && <button className="admin-reject" type="button" onClick={resetForm}>{t("Cancel")}</button>}</div>
             </form>
           </div>
-          <div className="owner-list-heading"><h2>Your listed prices</h2><span>{products.length} products</span></div>
-          {products.length === 0 ? <div className="admin-empty">No prices added yet. Add your first product above.</div> : <div className="owner-product-list">
+          <div className="owner-list-heading"><h2>{t("Your listed prices")}</h2><span>{products.length} products</span></div>
+          {products.length === 0 ? <div className="admin-empty">{t("No prices added yet. Add your first product above.")}</div> : <div className="owner-product-list">
             {products.map(product => <article className="owner-product-row" key={product.id}>
               <div><strong>{product.product_name}</strong><p>{product.category} · {product.unit} · Updated {new Date(product.updated_at).toLocaleDateString("en-IN")}</p><small className={"stock-status " + (product.stock_status ?? "in_stock")}>{product.stock_status === "out_of_stock" ? t("Out of stock") : product.stock_status === "low_stock" ? t("Low stock") : t("In stock")}</small></div>
-              <div className="owner-product-actions"><strong>₹{Number(product.price).toFixed(2)}</strong><button onClick={() => startEdit(product)}>Edit</button><button className="delete-price" onClick={() => deletePrice(product.id)}>Delete</button></div>
+              <div className="owner-product-actions"><strong>₹{Number(product.price).toFixed(2)}</strong><button onClick={() => startEdit(product)}>{t("Edit")}</button><button className="delete-price" onClick={() => deletePrice(product.id)}>{t("Delete")}</button></div>
             </article>)}
           </div>}
         </>}
