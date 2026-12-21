@@ -19,11 +19,7 @@ grant select on public.shop_price_history to anon, authenticated;
 drop policy if exists "Public can read history for approved shops" on public.shop_price_history;
 create policy "Public can read history for approved shops"
 on public.shop_price_history for select to anon, authenticated
-using (exists (
-  select 1 from public.shops
-  where shops.id = shop_price_history.shop_id
-    and shops.status = 'approved'
-));
+using (public.is_approved_shop(shop_price_history.shop_id));
 
 create or replace function public.record_shop_price_history()
 returns trigger
@@ -57,7 +53,7 @@ where not exists (
 );
 
 create or replace view public.public_price_history
-with (security_invoker = true)
+with (security_invoker = false)
 as
 select
   h.id,
