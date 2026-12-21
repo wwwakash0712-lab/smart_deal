@@ -5,8 +5,10 @@ import type { FormEvent } from "react";
 import Link from "next/link";
 import { supabase } from "@/lib/supabase";
 import CustomerNav from "../../components/CustomerNav";
+import { useLanguage } from "../../components/LanguageProvider";
 
 export default function ResetPasswordPage() {
+  const { t } = useLanguage();
   const [ready, setReady] = useState(false);
   const [checking, setChecking] = useState(true);
   const [password, setPassword] = useState("");
@@ -62,22 +64,22 @@ export default function ResetPasswordPage() {
       <CustomerNav />
       <section className="page-shell account-shell">
         <div className="page-heading">
-          <span className="eyebrow">ACCOUNT RECOVERY</span>
-          <h1>Choose a new password</h1>
-          <p>Set a new password for your Smart Deal account.</p>
+          <span className="eyebrow">{t("ACCOUNT RECOVERY")}</span>
+          <h1>{t("Choose a new password")}</h1>
+          <p>{t("Set a new password for your Smart Deal account.")}</p>
         </div>
         <div className="account-card">
-          {checking ? <p>Verifying your reset link...</p> : ready ? (
+          {checking ? <p>{t("Verifying your reset link...")}</p> : ready ? (
             <form className="account-form" onSubmit={submit}>
-              <label>New password
+              <label>{t("New password")}
                 <input type="password" autoComplete="new-password" minLength={8} value={password} onChange={event => setPassword(event.target.value)} required />
               </label>
-              <label>Confirm new password
+              <label>{t("Confirm new password")}
                 <input type="password" autoComplete="new-password" minLength={8} value={confirmPassword} onChange={event => setConfirmPassword(event.target.value)} required />
               </label>
               {error && <p className="admin-error" role="alert">{error}</p>}
               {notice && <p className="admin-success" role="status">{notice}</p>}
-              <button className="primary-button" type="submit" disabled={busy}>{busy ? "Updating..." : "Update password"}</button>
+              <button className="primary-button" type="submit" disabled={busy}>{busy ? t("Updating...") : t("Update password")}</button>
             </form>
           ) : (
             <div>
@@ -85,7 +87,7 @@ export default function ResetPasswordPage() {
               <Link className="primary-button" href="/account/forgot-password">Request a new reset link</Link>
             </div>
           )}
-          <p className="account-switch"><Link href="/account">Back to account</Link></p>
+          <p className="account-switch"><Link href="/account">{t("Back to account")}</Link></p>
         </div>
       </section>
     </main>
