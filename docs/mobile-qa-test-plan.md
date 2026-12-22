@@ -52,7 +52,15 @@ Run this checklist on the deployed Public App and Admin App after the latest com
 - [ ] No service-role key or database password appears in client bundles, source files or logs.
 
 ## E. Release sign-off
-Record each test as PASS, FAIL or BLOCKED with device/browser, deployment URL, date and a short note. Do not mark a feature PASS unless it was tested on the deployed build. Current known deployment gap: the latest shop-owner and admin password-reset routes previously returned 404 on production; recheck after deployment.
+Record each test as PASS, FAIL or BLOCKED with device/browser, deployment URL, date and a short note. Do not mark a feature PASS unless it was tested on the deployed build.
+
+Password-reset flows for Customer, Shop Owner and Admin were confirmed working by the project owner on 22 Dec 2026. Re-test after any auth redirect or recovery-flow changes.
+
+## F. Launch content and installability
+- [ ] Publish reviewed Privacy Policy and Terms of Use pages before public launch.
+- [ ] Add a real support contact channel and verify it is monitored.
+- [ ] Verify the PWA install prompt, installed icon, standalone launch and offline fallback on Android Chrome.
+- [ ] Confirm the manifest icon renders correctly on Android home screen and app launcher.
 
 ## Defect record template
 | Date | App/route | Test | Result | Evidence / notes | Owner |
