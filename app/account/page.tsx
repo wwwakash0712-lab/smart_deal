@@ -191,9 +191,9 @@ export default function CustomerAccountPage() {
                   <input type="email" name="email" autoComplete="email" value={email} onChange={e => setEmail(e.target.value)} required />
                 </label>
                 <label>{t("Password")}
-                  <input type="password" name="password" autoComplete={mode === "signup" ? "new-password" : "current-password"} minLength={6} value={password} onChange={e => setPassword(e.target.value)} required />
+                  <input type="password" name="password" autoComplete={mode === "signup" ? "new-password" : "current-password"} minLength={8} value={password} onChange={e => setPassword(e.target.value)} required />
                 </label>
-                {mode === "signup" && <p className="account-hint">{t("Your name, mobile number and area will be saved in your Smart Deal profile. Use at least 6 characters for your password.")}</p>}
+                {mode === "signup" && <p className="account-hint">{t("Your name, mobile number and area will be saved in your Smart Deal profile. Use at least 8 characters for your password.")}</p>}
                 {error && <p className="admin-error" role="alert">{error}</p>}
                 {notice && <p className="admin-success" role="status">{notice}</p>}
                 <button className="primary-button" type="submit" disabled={busy}>{busy ? t("Please wait...") : mode === "signup" ? t("Create account") : t("Log in")}</button>
