@@ -22,9 +22,10 @@ const shortcuts = [
 
 const categories = [
   { icon: "🥬", name: "Vegetables", note: "Fresh everyday picks" },
-  { icon: "🌾", name: "Rice & grains", note: "Staples for every home" },
-  { icon: "🫙", name: "Oil & groceries", note: "Daily kitchen needs" },
-  { icon: "🧼", name: "Home essentials", note: "Things you use every day" },
+  { icon: "🌾", name: "Rice", note: "Rice and everyday grains" },
+  { icon: "🫙", name: "Cooking Oil", note: "Cooking oils and staples" },
+  { icon: "🛍️", name: "Groceries", note: "Daily kitchen needs" },
+  { icon: "🧼", name: "Home Needs", note: "Household essentials" },
 ];
 
 export default function Home() {
