@@ -105,12 +105,15 @@ alter table public.service_reviews enable row level security;
 alter table public.service_reports enable row level security;
 
 grant select on public.service_categories to anon,authenticated;
-grant select,insert on public.service_providers to authenticated;
+grant insert on public.service_providers to authenticated;
+revoke select on public.service_providers from anon,authenticated;
 grant update(display_name,provider_type,description,service_areas,public_contact_opt_in,public_contact_value,updated_at,approval_status,is_active) on public.service_providers to authenticated;
 grant select(id,display_name,provider_type,description,service_areas,public_contact_opt_in,public_contact_value,approval_status,is_active,created_at,updated_at) on public.service_providers to anon,authenticated;
+grant select on public.service_provider_private to authenticated;
 grant insert(provider_id,contact_name,contact_phone,contact_email,updated_at) on public.service_provider_private to authenticated;
 grant update(contact_name,contact_phone,contact_email,updated_at) on public.service_provider_private to authenticated;
-grant select,insert on public.service_provider_users to authenticated;
+grant select on public.service_provider_users to authenticated;
+revoke insert on public.service_provider_users from authenticated;
 grant select,insert,update,delete on public.service_listings to authenticated;
 grant select,insert on public.service_quote_requests to authenticated;
 grant update(status,updated_at) on public.service_quote_requests to authenticated;
@@ -123,18 +126,17 @@ grant update(status) on public.service_reports to authenticated;
 
 create policy service_categories_public_read on public.service_categories for select to anon,authenticated using(is_active);
 create policy service_providers_public_read on public.service_providers for select to anon,authenticated using(approval_status='approved' and is_active);
-create policy service_providers_owner_read on public.service_providers for select to authenticated using(created_by=(select auth.uid()) or exists(select 1 from public.service_provider_users u where u.provider_id=id and u.user_id=(select auth.uid())));
+create policy service_providers_owner_read on public.service_providers for select to authenticated using(exists(select 1 from public.service_provider_users u where u.provider_id=service_providers.id and u.user_id=(select auth.uid())));
 create policy service_providers_owner_insert on public.service_providers for insert to authenticated with check(created_by=(select auth.uid()) and approval_status='pending' and is_active=false);
-create policy service_providers_owner_update on public.service_providers for update to authenticated using(created_by=(select auth.uid()) or exists(select 1 from public.service_provider_users u where u.provider_id=id and u.user_id=(select auth.uid()) and u.role='owner')) with check(created_by=(select auth.uid()) or exists(select 1 from public.service_provider_users u where u.provider_id=id and u.user_id=(select auth.uid()) and u.role='owner'));
+create policy service_providers_owner_update on public.service_providers for update to authenticated using(exists(select 1 from public.service_provider_users u where u.provider_id=service_providers.id and u.user_id=(select auth.uid()) and u.role='owner')) with check(exists(select 1 from public.service_provider_users u where u.provider_id=service_providers.id and u.user_id=(select auth.uid()) and u.role='owner'));
 create policy service_providers_admin_all on public.service_providers for all to authenticated using(exists(select 1 from public.admin_users a where a.user_id=(select auth.uid()))) with check(exists(select 1 from public.admin_users a where a.user_id=(select auth.uid())));
 
-create policy service_provider_private_owner_read on public.service_provider_private for select to authenticated using(exists(select 1 from public.service_providers p where p.id=provider_id and p.created_by=(select auth.uid())) or exists(select 1 from public.service_provider_users u where u.provider_id=provider_id and u.user_id=(select auth.uid())));
-create policy service_provider_private_owner_insert on public.service_provider_private for insert to authenticated with check(exists(select 1 from public.service_providers p where p.id=provider_id and p.created_by=(select auth.uid())));
-create policy service_provider_private_owner_update on public.service_provider_private for update to authenticated using(exists(select 1 from public.service_providers p where p.id=provider_id and p.created_by=(select auth.uid()))) with check(exists(select 1 from public.service_providers p where p.id=provider_id and p.created_by=(select auth.uid())));
+create policy service_provider_private_owner_read on public.service_provider_private for select to authenticated using(exists(select 1 from public.service_provider_users u where u.provider_id=service_provider_private.provider_id and u.user_id=(select auth.uid())));
+create policy service_provider_private_owner_insert on public.service_provider_private for insert to authenticated with check(exists(select 1 from public.service_provider_users u where u.provider_id=service_provider_private.provider_id and u.user_id=(select auth.uid())));
+create policy service_provider_private_owner_update on public.service_provider_private for update to authenticated using(exists(select 1 from public.service_provider_users u where u.provider_id=service_provider_private.provider_id and u.user_id=(select auth.uid()))) with check(exists(select 1 from public.service_provider_users u where u.provider_id=service_provider_private.provider_id and u.user_id=(select auth.uid())));
 create policy service_provider_private_admin_all on public.service_provider_private for all to authenticated using(exists(select 1 from public.admin_users a where a.user_id=(select auth.uid()))) with check(exists(select 1 from public.admin_users a where a.user_id=(select auth.uid())));
 
 create policy service_provider_users_self_read on public.service_provider_users for select to authenticated using(user_id=(select auth.uid()) or exists(select 1 from public.admin_users a where a.user_id=(select auth.uid())));
-create policy service_provider_users_owner_add_self on public.service_provider_users for insert to authenticated with check(user_id=(select auth.uid()) and exists(select 1 from public.service_providers p where p.id=provider_id and p.created_by=(select auth.uid())));
 create policy service_provider_users_admin_all on public.service_provider_users for all to authenticated using(exists(select 1 from public.admin_users a where a.user_id=(select auth.uid()))) with check(exists(select 1 from public.admin_users a where a.user_id=(select auth.uid())));
 
 create policy service_listings_public_read on public.service_listings for select to anon,authenticated using(is_active and exists(select 1 from public.service_providers p where p.id=provider_id and p.approval_status='approved' and p.is_active));
