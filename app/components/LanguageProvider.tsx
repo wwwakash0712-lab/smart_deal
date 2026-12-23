@@ -335,6 +335,12 @@ const translations: Record<string, string> = {
   "List your service": "உங்கள் சேவையைப் பதிவு செய்க",
   "Starting at": "தொடக்க விலை",
   "APPROVED": "அங்கீகரிக்கப்பட்டது",
+  "Electrician": "எலக்ட்ரீஷியன்",
+  "Plumber": "பிளம்பர்",
+  "AC service & repair": "ஏசி சர்வீஸ் மற்றும் பழுது நீக்கம்",
+  "Washing machine & refrigerator repair": "வாஷிங் மெஷின் மற்றும் ஃபிரிட்ஜ் பழுது நீக்கம்",
+  "Two-wheeler mechanic": "இருசக்கர வாகன மெக்கானிக்",
+  "Home cleaning": "வீடு சுத்தம் செய்தல்",
 };
 const LanguageContext = createContext<{language:Language; toggle:()=>void; t:(value:string)=>string}>({language:"en",toggle:()=>{},t:(v)=>v});
 export function LanguageProvider({children}:{children:React.ReactNode}) {
