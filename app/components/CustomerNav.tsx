@@ -7,6 +7,7 @@ import { useLanguage } from "./LanguageProvider";
 const links = [
   { href: "/", label: "Home" },
   { href: "/shops", label: "Find shops" },
+  { href: "/services", label: "Services" },
   { href: "/compare", label: "Compare prices" },
   { href: "/shopping-list", label: "My list" },
   { href: "/account", label: "Account" },
