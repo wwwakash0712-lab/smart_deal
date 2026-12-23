@@ -114,7 +114,8 @@ grant insert(provider_id,contact_name,contact_phone,contact_email,updated_at) on
 grant update(contact_name,contact_phone,contact_email,updated_at) on public.service_provider_private to authenticated;
 grant select on public.service_provider_users to authenticated;
 revoke insert on public.service_provider_users from authenticated;
-grant select,insert,update,delete on public.service_listings to authenticated;
+grant select on public.service_listings to anon,authenticated;
+grant insert,update,delete on public.service_listings to authenticated;
 grant select,insert on public.service_quote_requests to authenticated;
 grant update(status,updated_at) on public.service_quote_requests to authenticated;
 grant select,insert on public.service_quotes to authenticated;
