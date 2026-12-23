@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
+import Link from "next/link";
 
 type Shop = { id:string; shop_name:string; owner_name:string; mobile:string; address:string; area:string; products:string|null; status:string; created_at:string };
 type Report = { id:string; shop_id:string; shop_name:string; product_name:string; category:string; unit:string; displayed_price:number; report_reason:string; status:string; created_at:string; notified?:boolean };
@@ -54,7 +55,7 @@ export default function AdminHome() {
  async function signOut(){await supabase.auth.signOut();router.replace("/login");}
  if(!ready)return <main className="loading">Verifying administrator access…</main>;
  return <main className="dashboard">
-  <header className="topbar"><div className="brand"><span className="brand-mark">S</span><span>Smart Deal <small>ADMIN</small></span></div><button className="secondary" onClick={signOut}>Sign out</button></header>
+  <header className="topbar"><div className="brand"><span className="brand-mark">S</span><span>Smart Deal <small>ADMIN</small></span></div><Link className="secondary" href="/services">Services moderation</Link><button className="secondary" onClick={signOut}>Sign out</button></header>
   <section className="hero"><p className="eyebrow">TRICHY OPERATIONS</p><h1>Control centre</h1><p>Review partner shops, customer price reports and public reviews.</p>
    <div className="stats"><article><strong>{shops.length}</strong><span>Pending shops</span></article><article><strong>{reports.filter(x=>x.status==="pending").length}</strong><span>Price reports</span></article><article><strong>{reviews.length}</strong><span>Reviews to moderate</span></article></div>
   </section>
