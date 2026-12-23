@@ -18,6 +18,7 @@ const shortcuts = [
   { icon: "⌕", title: "Compare prices", description: "See the prices of everyday essentials across local shops.", href: "/compare", action: "Compare products" },
   { icon: "⌂", title: "Find nearby shops", description: "Discover approved stores around your neighbourhood.", href: "/shops", action: "Explore shops" },
   { icon: "▤", title: "Shopping list", description: "Keep your essentials together and compare your basket.", href: "/shopping-list", action: "Build your list" },
+  { icon: "🛠️", title: "Local services", description: "Find electricians, plumbers, mechanics and home services in Trichy.", href: "/services", action: "Explore services" },
 ];
 
 const categories = [
