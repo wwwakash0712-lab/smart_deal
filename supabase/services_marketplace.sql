@@ -104,6 +104,7 @@ alter table public.service_quotes enable row level security;
 alter table public.service_reviews enable row level security;
 alter table public.service_reports enable row level security;
 
+revoke all on public.service_categories,public.service_providers,public.service_provider_private,public.service_provider_users,public.service_listings,public.service_quote_requests,public.service_quotes,public.service_reviews,public.service_reports from public,anon,authenticated;
 grant select on public.service_categories to anon,authenticated;
 grant insert on public.service_providers to authenticated;
 revoke select on public.service_providers from anon,authenticated;
