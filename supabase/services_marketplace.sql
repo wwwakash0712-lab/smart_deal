@@ -1,7 +1,6 @@
 -- Services marketplace schema snapshot.
--- Applied to the Smart Deal Supabase project in three migrations:
--- services_marketplace_foundation, services_provider_registration_rpc,
--- services_marketplace_column_security and services_marketplace_rls_correlation_hardening.
+-- Applied to the Smart Deal Supabase project in the foundation, registration,
+-- column-security, RLS-correlation, policy-cleanup and explicit-grants migrations.
 -- Kept separate from the existing Products tables.
 
 create table public.service_categories (
